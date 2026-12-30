@@ -4,13 +4,6 @@
    Zero hardcoded hex codes.
    ========================================================================== */
 
-.banner-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-}
-
 .banner-header .section-banner {
   margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
 }
@@ -83,7 +76,7 @@
   padding-top: 0.35rem;
   padding-bottom: 0.35rem;
   margin-bottom: 0.45rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 2px solid color-mix(in srgb, var(--color-accent-highlight) 55%, var(--color-border));
   font-family: var(--font-heading);
   font-size: var(--text-label);
   font-weight: var(--font-weight-semibold);
@@ -216,7 +209,7 @@
 .credential-note svg {
   width: 0.9rem;
   height: 0.9rem;
-  color: var(--color-secondary);
+  color: var(--color-accent-highlight);
   flex-shrink: 0;
 }
 

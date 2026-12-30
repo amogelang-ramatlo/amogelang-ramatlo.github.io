@@ -51,9 +51,9 @@
 }
 
 .timeline-item--current::before {
-  background-color: var(--color-secondary);
-  border-color: var(--color-secondary);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-secondary) 18%, transparent);
+  background-color: var(--color-accent-warm);
+  border-color: var(--color-accent-warm);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent-warm) 20%, transparent);
 }
 
 .experience-card {

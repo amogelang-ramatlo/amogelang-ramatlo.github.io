@@ -4,6 +4,13 @@
    ========================================================================== */
 
 /* ── Signature Flanked Section Heading (─── TITLE ───) ──────────────────── */
+.banner-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
 .section-banner {
   display: flex;
   align-items: center;
@@ -34,8 +41,15 @@
   width: clamp(1.5rem, 6vw, 4.5rem);
   height: 2.5px;
   border-radius: 2px;
-  background-color: var(--color-primary);
   flex-shrink: 0;
+}
+
+.section-banner-title::before {
+  background: linear-gradient(90deg, var(--color-secondary), var(--color-primary));
+}
+
+.section-banner-title::after {
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary));
 }
 
 /* ── Surface Cards ──────────────────────────────────────────────────────── */
@@ -392,8 +406,9 @@ dialog.modal-dialog::backdrop {
   gap: 0.5rem;
   padding: 0.65rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--color-tint);
-  color: var(--color-primary);
+  border: 1px solid color-mix(in srgb, var(--color-accent-highlight) 42%, transparent);
+  background-color: color-mix(in srgb, var(--color-accent-highlight) 14%, var(--color-surface));
+  color: var(--color-text);
   font-size: var(--text-supporting);
   font-weight: var(--font-weight-medium);
 }
@@ -401,6 +416,7 @@ dialog.modal-dialog::backdrop {
 .modal-notice svg {
   width: 1rem;
   height: 1rem;
+  color: var(--color-accent-highlight);
   flex-shrink: 0;
 }
 

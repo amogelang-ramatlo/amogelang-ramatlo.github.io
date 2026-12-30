@@ -133,6 +133,14 @@
   transform: translateY(-2px);
 }
 
+.domain-group:nth-child(2) .domain-items li::before {
+  background-color: var(--color-secondary);
+}
+
+.domain-group:nth-child(3) .domain-items li::before {
+  background-color: var(--color-accent-warm);
+}
+
 .skills-categories {
   display: flex;
   flex-direction: column;

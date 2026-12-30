@@ -3,18 +3,22 @@
 /* ── Resume ─────────────────────────────────────────────────────────────── */
 .resume-top {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 1.25rem;
+  gap: 0.75rem;
   margin-bottom: 1.75rem;
-  padding-bottom: 1.25rem;
+  padding-bottom: 1.35rem;
   border-bottom: 1px solid var(--color-border);
+}
+
+.resume-top .section-banner {
+  margin-bottom: 0.35rem;
 }
 
 .resume-actions {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.65rem;
 }
 
@@ -33,19 +37,27 @@
   box-shadow: var(--shadow-elevated);
 }
 
-/* ── Contact (Centered Original main Proportions) ───────────────────────── */
-.contact-sheet {
-  max-width: 58rem;
-  margin-inline: auto;
+/* ── Contact (Hybrid: Original Flanked Pill Form + Direct Channels Sidebar) ─ */
+.contact-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 20.5rem);
+  gap: 1.75rem;
+  align-items: start;
 }
 
-.contact-form-wrap {
-  max-width: 44rem;
-  margin-inline: auto;
+.contact-form-panel {
+  padding: 1.65rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
+}
+
+.contact-form-panel .form-control {
+  background-color: var(--color-surface);
 }
 
 .contact-submit-row {
-  margin-top: 1.75rem;
+  margin-top: 1.65rem;
   display: flex;
   justify-content: center;
 }
@@ -65,35 +77,95 @@
   clip: rect(0 0 0 0);
 }
 
-.contact-direct-row {
-  list-style: none;
-  margin: 2.25rem auto 0;
-  padding: 1.5rem 0 0;
-  max-width: 44rem;
-  border-top: 1px solid var(--color-border);
+.contact-sidebar {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.85rem 2rem;
+  flex-direction: column;
+  gap: 1.25rem;
 }
 
-.contact-direct-row a {
+.contact-sidebar-header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-sidebar-title {
+  font-size: var(--text-h4);
+  line-height: var(--leading-h4);
+}
+
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-list-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+  font-size: var(--text-supporting);
+}
+
+.contact-list-item a {
+  overflow-wrap: anywhere;
+}
+
+.contact-icon {
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: var(--radius-sm);
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: var(--text-supporting);
-  font-weight: var(--font-weight-medium);
-  color: var(--color-text-muted);
-}
-
-.contact-direct-row a:hover {
-  color: var(--color-primary);
-}
-
-.contact-direct-row svg {
-  width: 1rem;
-  height: 1rem;
-  color: var(--color-primary);
+  justify-content: center;
   flex-shrink: 0;
+}
+
+.contact-icon svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.contact-icon--primary {
+  background-color: color-mix(in srgb, var(--color-primary) 13%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.contact-icon--secondary {
+  background-color: color-mix(in srgb, var(--color-secondary) 14%, var(--color-surface));
+  color: var(--color-secondary);
+}
+
+.contact-icon--warm {
+  background-color: color-mix(in srgb, var(--color-accent-warm) 15%, var(--color-surface));
+  color: var(--color-accent-warm);
+}
+
+.contact-icon--highlight {
+  background-color: color-mix(in srgb, var(--color-accent-highlight) 18%, var(--color-surface));
+  color: var(--color-accent-highlight);
+}
+
+.contact-list-label {
+  display: block;
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+@media (max-width: 880px) {
+  .contact-layout {
+    grid-template-columns: 1fr;
+  }
 }

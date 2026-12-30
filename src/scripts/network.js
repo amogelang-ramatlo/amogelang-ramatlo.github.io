@@ -183,8 +183,8 @@ export const ConstellationBackground = {
     this.palette = {
       primary,
       secondary,
-      nodeAlpha: isDark ? (isHome ? 0.36 : 0.3) : (isHome ? 0.26 : 0.22),
-      lineAlpha: isDark ? (isHome ? 0.17 : 0.14) : (isHome ? 0.13 : 0.11),
+      nodeAlpha: isDark ? (isHome ? 0.38 : 0.34) : (isHome ? 0.28 : 0.24),
+      lineAlpha: isDark ? (isHome ? 0.18 : 0.16) : (isHome ? 0.14 : 0.12),
     };
   },
 

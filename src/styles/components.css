@@ -233,6 +233,18 @@
   color: var(--brand-pure-white);
 }
 
+@media (max-width: 820px) {
+  .icon-btn {
+    width: 2.75rem;
+    height: 2.75rem;
+  }
+
+  .icon-btn svg {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
 /* Segmented Toggle Group (Projects Detail / Grid switcher) */
 .segmented-toggle {
   display: inline-flex;

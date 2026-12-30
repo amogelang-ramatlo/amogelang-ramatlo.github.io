@@ -93,7 +93,7 @@
   padding: 1.25rem 1.35rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background-color: var(--inner-card-bg);
   display: flex;
   flex-direction: column;
   gap: 0.7rem;
@@ -153,7 +153,7 @@
   padding: 1.35rem 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background-color: var(--inner-card-bg);
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -272,7 +272,7 @@
   padding: 1.1rem 1.15rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: var(--inner-card-bg);
   height: 100%;
   transition:
     border-color 0.26s ease,

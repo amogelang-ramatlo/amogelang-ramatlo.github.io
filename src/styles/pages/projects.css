@@ -64,7 +64,7 @@
   gap: 0.9rem;
   padding: 0.85rem;
   text-align: left;
-  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background-color: var(--inner-card-bg);
   border: 1px solid var(--color-border);
   border-left: 3px solid transparent;
   border-radius: var(--radius-md);
@@ -113,7 +113,7 @@
   padding: 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background-color: var(--inner-card-bg);
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -183,7 +183,7 @@
   grid-template-rows: auto auto auto 1fr auto;
   grid-template-rows: subgrid;
   align-items: start;
-  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
+  background-color: var(--inner-card-bg);
   padding: 0 0 1.25rem;
   overflow: hidden;
 }

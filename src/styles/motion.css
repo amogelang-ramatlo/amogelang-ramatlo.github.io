@@ -14,7 +14,8 @@
 }
 
 /* Morph shared logo & tight-fitting nav-list smoothly between centered Home and subpages */
-.brand-mark {
+.site-header .brand-mark,
+.home-stage .brand-mark {
   view-transition-name: site-logo;
 }
 
@@ -64,8 +65,9 @@
     transform: translateY(1px);
   }
 
-  /* Native <dialog> entry & exit animation */
-  dialog.modal-dialog {
+  /* Native <dialog> entry & exit animation (certificates + unified mobile nav) */
+  dialog.modal-dialog,
+  dialog.mobile-nav-dialog {
     opacity: 0;
     transform: translateY(8px) scale(0.985);
     transition:
@@ -76,19 +78,22 @@
     transition-behavior: allow-discrete;
   }
 
-  dialog.modal-dialog[open] {
+  dialog.modal-dialog[open],
+  dialog.mobile-nav-dialog[open] {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
 
   @starting-style {
-    dialog.modal-dialog[open] {
+    dialog.modal-dialog[open],
+    dialog.mobile-nav-dialog[open] {
       opacity: 0;
       transform: translateY(8px) scale(0.985);
     }
   }
 
-  dialog.modal-dialog::backdrop {
+  dialog.modal-dialog::backdrop,
+  dialog.mobile-nav-dialog::backdrop {
     opacity: 0;
     transition:
       opacity 0.2s ease-out,
@@ -97,12 +102,14 @@
     transition-behavior: allow-discrete;
   }
 
-  dialog.modal-dialog[open]::backdrop {
+  dialog.modal-dialog[open]::backdrop,
+  dialog.mobile-nav-dialog[open]::backdrop {
     opacity: 1;
   }
 
   @starting-style {
-    dialog.modal-dialog[open]::backdrop {
+    dialog.modal-dialog[open]::backdrop,
+    dialog.mobile-nav-dialog[open]::backdrop {
       opacity: 0;
     }
   }

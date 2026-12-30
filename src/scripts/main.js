@@ -1,9 +1,9 @@
 /**
  * Shared site bootstrap — loaded on every page.
- * Handles Light/Dark theme persistence, active navigation state, and mobile drawer.
+ * Handles Light/Dark theme persistence, active navigation state,
+ * unified native <dialog> mobile menu, and shared constellation background.
  */
 
-import { icon } from './icons.js';
 import { ConstellationBackground } from './network.js';
 
 const ThemeManager = {
@@ -45,7 +45,6 @@ const ThemeManager = {
       });
     }
 
-    // Keep icon synced if OS theme changes while user has no manual override
     this.mediaQuery.addEventListener('change', () => {
       if (!document.documentElement.dataset.theme) {
         this.syncToggleButton();
@@ -63,7 +62,7 @@ const NavManager = {
 
   highlightActiveLink() {
     const current = this.getCurrentPage();
-    document.querySelectorAll('.site-nav .nav-link').forEach((link) => {
+    document.querySelectorAll('.site-nav .nav-link, #mobile-nav-dialog .mobile-nav-link').forEach((link) => {
       const target = link.dataset.page || '';
       const isActive = target === current;
       link.classList.toggle('is-active', isActive);
@@ -77,35 +76,32 @@ const NavManager = {
 
   initMobileDrawer() {
     const toggle = document.getElementById('nav-toggle');
-    const nav = document.getElementById('site-nav');
-    if (!toggle || !nav) return;
-
-    const setOpen = (open) => {
-      nav.classList.toggle('is-open', open);
-      toggle.setAttribute('aria-expanded', String(open));
-      toggle.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
-      toggle.innerHTML = icon(open ? 'x' : 'menu');
-    };
+    const dialog = document.getElementById('mobile-nav-dialog');
+    if (!toggle || !dialog) return;
 
     toggle.addEventListener('click', () => {
-      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-      setOpen(!isOpen);
-    });
-
-    nav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setOpen(false));
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
-        toggle.focus();
+      if (dialog.open) {
+        dialog.close();
+      } else {
+        dialog.showModal();
+        toggle.setAttribute('aria-expanded', 'true');
       }
     });
 
+    dialog.addEventListener('close', () => {
+      dialog.returnValue = '';
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+
+    dialog.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (dialog.open) dialog.close();
+      });
+    });
+
     window.addEventListener('resize', () => {
-      if (window.innerWidth > 820 && toggle.getAttribute('aria-expanded') === 'true') {
-        setOpen(false);
+      if (window.innerWidth > 820 && dialog.open) {
+        dialog.close();
       }
     });
   },

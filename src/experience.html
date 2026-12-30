@@ -9,7 +9,6 @@
     />
     <link rel="stylesheet" href="/styles/pages/experience.css" />
     <script type="module" src="/scripts/main.js"></script>
-    <script type="module" src="/scripts/pages/experience.js"></script>
   </head>
   <body>
     <!-- @include partials/header.html -->
@@ -29,7 +28,9 @@
               Applying data science, automation, and analytical modelling across manufacturing operations and academic quantitative instruction.
             </p>
 
-            <div id="experience-timeline" class="timeline"></div>
+            <div id="experience-timeline" class="timeline">
+              <!-- @render experience -->
+            </div>
           </section>
         </div>
       </div>

@@ -1,0 +1,44 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="author" content="Amogelang Ramatlo" />
+
+<!-- Open Graph base metadata (og:image slot ready for future social banner) -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Amogelang Ramatlo" />
+
+<!-- Browser Chrome Theme Color -->
+<meta name="theme-color" content="#F7F6F2" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#121622" media="(prefers-color-scheme: dark)" />
+
+<!-- Fonts: Manrope (600, 700), Inter (400, 500, 600), JetBrains Mono (400, 500) -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@600;700&display=swap"
+  rel="stylesheet"
+/>
+
+<!-- Favicons (Modern Analytical core suite) -->
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<!-- Apply saved theme preference before first paint (prevents FOUC & transition flicker) -->
+<script blocking="render">
+  (() => {
+    try {
+      const saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.dataset.theme = saved;
+      }
+    } catch {
+      // Ignore storage access errors in restricted browsing modes
+    }
+  })();
+</script>
+
+<!-- Wait until above-the-fold main content is parsed before cross-document view transitions -->
+<link rel="expect" href="#main-content" blocking="render" />
+
+<!-- Core stylesheet (imports tokens.css first) -->
+<link rel="stylesheet" href="/styles/main.css" />

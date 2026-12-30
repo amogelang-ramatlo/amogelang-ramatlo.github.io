@@ -1,12 +1,28 @@
 /**
  * Shared featherweight HiDPI geometric constellation background.
- * Persists node positions/velocities in sessionStorage across same-tab page
- * navigations so the background glides continuously across all 7 MPA pages.
- * Reads live CSS custom properties (--color-primary, --color-secondary) from tokens.css,
- * pauses when the tab is hidden, and renders a calm static frame under reduced motion.
+ * - Persists node state in sessionStorage across MPA navigations for continuous motion.
+ * - Projects the exact same global constellation into selected inner `--color-bg` cards
+ *   sitting atop the solid `.page-sheet` so they act as subtle windows into the main
+ *   background without making `.page-sheet` translucent or breaking CSS Subgrid/contrast.
+ * - Uses IntersectionObserver to skip off-screen cards, pauses off-tab, and respects
+ *   prefers-reduced-motion and prefers-reduced-transparency.
  */
 
 const STORAGE_KEY = 'portfolio_constellation_v1';
+
+// Only selected content containers sharing the main `--color-bg` tone act as constellation windows
+const WINDOW_SELECTORS = [
+  '.domain-group',
+  '.skill-group',
+  '.interest-card',
+  '.experience-card',
+  '.edu-card',
+  '.credential-card',
+  '.project-detail',
+  '.project-grid-card',
+  '.contact-form-panel',
+  '.contact-sidebar',
+].join(', ');
 
 function parseRgbToken(cssVarName) {
   const raw = getComputedStyle(document.documentElement)
@@ -29,6 +45,8 @@ export const ConstellationBackground = {
   canvas: null,
   ctx: null,
   nodes: [],
+  windows: new Map(), // Element -> { canvas, ctx, visible, w, h }
+  intersectionObserver: null,
   rafId: null,
   width: 0,
   height: 0,
@@ -49,6 +67,7 @@ export const ConstellationBackground = {
     if (!this.ctx) return;
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reducedTransparency = window.matchMedia('(prefers-reduced-transparency: reduce)');
 
     this.refreshPalette();
     this.resize();
@@ -56,14 +75,22 @@ export const ConstellationBackground = {
       this.seedNodes();
     }
 
-    // Paint immediately before the first animation frame so transitions stay seamless
+    if (!reducedTransparency.matches) {
+      this.setupWindowObserver();
+      this.scanWindows();
+      // Re-scan after page scripts populate cards (and when Projects swaps Detail HTML)
+      window.requestAnimationFrame(() => {
+        this.scanWindows();
+        if (reducedMotion.matches) this.drawFrame(false);
+      });
+    }
+
     this.drawFrame(false);
 
     if (!reducedMotion.matches) {
       this.start();
     }
 
-    // Persist node state when leaving a page so the next page resumes seamlessly
     window.addEventListener('pagehide', () => this.saveNodes());
     document.addEventListener(
       'click',
@@ -112,9 +139,79 @@ export const ConstellationBackground = {
           n.x = Math.min(Math.max(n.x * sx, 0), this.width);
           n.y = Math.min(Math.max(n.y * sy, 0), this.height);
         });
+        this.windows.forEach((entry, el) => this.syncWindowSize(el, entry));
         if (reducedMotion.matches) this.drawFrame(false);
       }, 140);
     });
+  },
+
+  setupWindowObserver() {
+    this.intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const record = this.windows.get(entry.target);
+          if (record) record.visible = entry.isIntersecting;
+        }
+      },
+      { rootMargin: '80px' }
+    );
+
+    const main = document.getElementById('main-content');
+    if (main) {
+      let scanQueued = false;
+      new MutationObserver(() => {
+        if (scanQueued) return;
+        scanQueued = true;
+        window.requestAnimationFrame(() => {
+          scanQueued = false;
+          this.scanWindows();
+        });
+      }).observe(main, { childList: true, subtree: true });
+    }
+  },
+
+  scanWindows() {
+    // Clean up any detached elements
+    for (const [el, rec] of this.windows.entries()) {
+      if (!el.isConnected || !rec.canvas.isConnected) {
+        this.intersectionObserver?.unobserve(el);
+        this.windows.delete(el);
+      }
+    }
+
+    document.querySelectorAll(WINDOW_SELECTORS).forEach((el) => {
+      if (this.windows.has(el)) return;
+
+      el.classList.add('constellation-window');
+      let pane = el.querySelector(':scope > .constellation-pane');
+      if (!pane) {
+        pane = document.createElement('canvas');
+        pane.className = 'constellation-pane';
+        pane.setAttribute('aria-hidden', 'true');
+        el.prepend(pane);
+      }
+
+      const ctx = pane.getContext('2d');
+      if (!ctx) return;
+
+      const record = { canvas: pane, ctx, visible: true, w: 0, h: 0 };
+      this.syncWindowSize(el, record);
+      this.windows.set(el, record);
+      this.intersectionObserver?.observe(el);
+    });
+  },
+
+  syncWindowSize(el, record) {
+    const rect = el.getBoundingClientRect();
+    const w = Math.max(Math.round(rect.width), 0);
+    const h = Math.max(Math.round(rect.height), 0);
+    if (w === 0 || h === 0) return;
+    if (record.w === w && record.h === h) return;
+
+    record.w = w;
+    record.h = h;
+    record.canvas.width = Math.floor(w * this.dpr);
+    record.canvas.height = Math.floor(h * this.dpr);
   },
 
   saveNodes() {
@@ -178,13 +275,13 @@ export const ConstellationBackground = {
       explicit === 'dark' ||
       (!explicit && window.matchMedia('(prefers-color-scheme: dark)').matches);
 
-    const isHome = document.body.classList.contains('page-home');
-
     this.palette = {
       primary,
       secondary,
-      nodeAlpha: isDark ? (isHome ? 0.42 : 0.40) : (isHome ? 0.30 : 0.28),
-      lineAlpha: isDark ? (isHome ? 0.20 : 0.19) : (isHome ? 0.16 : 0.15),
+      nodeAlpha: isDark ? 0.38 : 0.28,
+      lineAlpha: isDark ? 0.18 : 0.14,
+      // Subtle recessed intensity inside inner content containers so copy stays effortless to read
+      windowScale: isDark ? 0.72 : 0.68,
     };
   },
 
@@ -210,33 +307,36 @@ export const ConstellationBackground = {
     }));
   },
 
-  drawFrame(advance = true) {
-    const { ctx, width, height, nodes, palette } = this;
-    ctx.clearRect(0, 0, width, height);
-
-    const maxDist = Math.min(width, height) < 520 ? 110 : 145;
+  drawToContext(ctx, offsetX, offsetY, clipW, clipH, alphaScale = 1) {
+    const { nodes, palette } = this;
+    const maxDist = Math.min(this.width, this.height) < 520 ? 110 : 145;
     const [pr, pg, pb] = palette.primary;
     const [sr, sg, sb] = palette.secondary;
+    const nodeAlpha = palette.nodeAlpha * alphaScale;
+    const lineAlpha = palette.lineAlpha * alphaScale;
+    const pad = maxDist;
+
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.clearRect(0, 0, clipW, clipH);
 
     for (let i = 0; i < nodes.length; i += 1) {
       const a = nodes[i];
-      if (advance) {
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-      }
+      const ax = a.x - offsetX;
+      const ay = a.y - offsetY;
+      if (ax < -pad || ax > clipW + pad || ay < -pad || ay > clipH + pad) continue;
 
       for (let j = i + 1; j < nodes.length; j += 1) {
         const b = nodes[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        const bx = b.x - offsetX;
+        const by = b.y - offsetY;
+        const dist = Math.hypot(ax - bx, ay - by);
         if (dist < maxDist) {
           const strength = 1 - dist / maxDist;
           const [lr, lg, lb] = a.useSecondary && b.useSecondary ? [sr, sg, sb] : [pr, pg, pb];
           ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(${lr}, ${lg}, ${lb}, ${(palette.lineAlpha * strength).toFixed(3)})`;
+          ctx.moveTo(ax, ay);
+          ctx.lineTo(bx, by);
+          ctx.strokeStyle = `rgba(${lr}, ${lg}, ${lb}, ${(lineAlpha * strength).toFixed(3)})`;
           ctx.lineWidth = 0.85;
           ctx.stroke();
         }
@@ -245,11 +345,40 @@ export const ConstellationBackground = {
 
     for (let i = 0; i < nodes.length; i += 1) {
       const n = nodes[i];
+      const nx = n.x - offsetX;
+      const ny = n.y - offsetY;
+      if (nx < -4 || nx > clipW + 4 || ny < -4 || ny > clipH + 4) continue;
       const [nr, ng, nb] = n.useSecondary ? [sr, sg, sb] : [pr, pg, pb];
       ctx.beginPath();
-      ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${nr}, ${ng}, ${nb}, ${palette.nodeAlpha})`;
+      ctx.arc(nx, ny, n.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${nr}, ${ng}, ${nb}, ${nodeAlpha.toFixed(3)})`;
       ctx.fill();
+    }
+  },
+
+  drawFrame(advance = true) {
+    if (advance) {
+      for (let i = 0; i < this.nodes.length; i += 1) {
+        const a = this.nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > this.width) a.vx *= -1;
+        if (a.y < 0 || a.y > this.height) a.vy *= -1;
+      }
+    }
+
+    // 1. Main global background canvas
+    this.drawToContext(this.ctx, 0, 0, this.width, this.height, 1);
+
+    // 2. Synchronized recessed windows inside selected inner cards (only visible cards)
+    for (const [el, rec] of this.windows.entries()) {
+      if (!rec.visible) continue;
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) continue;
+      if (rec.w !== Math.round(rect.width) || rec.h !== Math.round(rect.height)) {
+        this.syncWindowSize(el, rec);
+      }
+      this.drawToContext(rec.ctx, rect.left, rect.top, rec.w, rec.h, this.palette.windowScale);
     }
   },
 

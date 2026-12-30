@@ -1,9 +1,12 @@
 /**
  * Shared featherweight HiDPI geometric constellation background.
+ * Persists node positions/velocities in sessionStorage across same-tab page
+ * navigations so the background glides continuously across all 7 MPA pages.
  * Reads live CSS custom properties (--color-primary, --color-secondary) from tokens.css,
- * pauses automatically when the tab is hidden, and renders a calm static frame under
- * prefers-reduced-motion: reduce.
+ * pauses when the tab is hidden, and renders a calm static frame under reduced motion.
  */
+
+const STORAGE_KEY = 'portfolio_constellation_v1';
 
 function parseRgbToken(cssVarName) {
   const raw = getComputedStyle(document.documentElement)
@@ -45,16 +48,33 @@ export const ConstellationBackground = {
     this.ctx = canvas.getContext('2d');
     if (!this.ctx) return;
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
     this.refreshPalette();
     this.resize();
-    this.seedNodes();
+    if (!this.restoreNodes(!reducedMotion.matches)) {
+      this.seedNodes();
+    }
 
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reducedMotion.matches) {
-      this.drawFrame(false);
-    } else {
+    // Paint immediately before the first animation frame so transitions stay seamless
+    this.drawFrame(false);
+
+    if (!reducedMotion.matches) {
       this.start();
     }
+
+    // Persist node state when leaving a page so the next page resumes seamlessly
+    window.addEventListener('pagehide', () => this.saveNodes());
+    document.addEventListener(
+      'click',
+      (e) => {
+        const link = e.target.closest('a[href]');
+        if (link && link.origin === window.location.origin) {
+          this.saveNodes();
+        }
+      },
+      { capture: true }
+    );
 
     new MutationObserver(() => {
       this.refreshPalette();
@@ -72,6 +92,7 @@ export const ConstellationBackground = {
     document.addEventListener('visibilitychange', () => {
       if (reducedMotion.matches) return;
       if (document.hidden) {
+        this.saveNodes();
         this.stop();
       } else {
         this.start();
@@ -82,11 +103,71 @@ export const ConstellationBackground = {
     window.addEventListener('resize', () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
+        const prevW = this.width || 1;
+        const prevH = this.height || 1;
         this.resize();
-        this.seedNodes();
+        const sx = this.width / prevW;
+        const sy = this.height / prevH;
+        this.nodes.forEach((n) => {
+          n.x = Math.min(Math.max(n.x * sx, 0), this.width);
+          n.y = Math.min(Math.max(n.y * sy, 0), this.height);
+        });
         if (reducedMotion.matches) this.drawFrame(false);
       }, 140);
     });
+  },
+
+  saveNodes() {
+    if (!this.nodes.length) return;
+    try {
+      sessionStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify({
+          w: this.width,
+          h: this.height,
+          ts: Date.now(),
+          nodes: this.nodes,
+        })
+      );
+    } catch {
+      // Ignore storage failures in restricted modes
+    }
+  },
+
+  restoreNodes(advanceElapsed = true) {
+    try {
+      const raw = sessionStorage.getItem(STORAGE_KEY);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!Array.isArray(saved.nodes) || saved.nodes.length === 0) return false;
+
+      const sx = saved.w > 0 ? this.width / saved.w : 1;
+      const sy = saved.h > 0 ? this.height / saved.h : 1;
+      const elapsedFrames = advanceElapsed
+        ? Math.min(Math.max((Date.now() - (saved.ts || Date.now())) / 16.67, 0), 18)
+        : 0;
+
+      this.nodes = saved.nodes.map((n) => {
+        let x = n.x * sx + n.vx * elapsedFrames;
+        let y = n.y * sy + n.vy * elapsedFrames;
+        let vx = n.vx;
+        let vy = n.vy;
+
+        if (x < 0 || x > this.width) {
+          vx *= -1;
+          x = Math.min(Math.max(x, 0), this.width);
+        }
+        if (y < 0 || y > this.height) {
+          vy *= -1;
+          y = Math.min(Math.max(y, 0), this.height);
+        }
+
+        return { x, y, vx, vy, r: n.r, useSecondary: Boolean(n.useSecondary) };
+      });
+      return true;
+    } catch {
+      return false;
+    }
   },
 
   refreshPalette() {
@@ -102,8 +183,8 @@ export const ConstellationBackground = {
     this.palette = {
       primary,
       secondary,
-      nodeAlpha: isDark ? (isHome ? 0.36 : 0.28) : (isHome ? 0.26 : 0.20),
-      lineAlpha: isDark ? (isHome ? 0.17 : 0.13) : (isHome ? 0.13 : 0.10),
+      nodeAlpha: isDark ? (isHome ? 0.36 : 0.3) : (isHome ? 0.26 : 0.22),
+      lineAlpha: isDark ? (isHome ? 0.17 : 0.14) : (isHome ? 0.13 : 0.11),
     };
   },
 

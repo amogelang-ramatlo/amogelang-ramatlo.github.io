@@ -71,9 +71,9 @@ body.page-home::before {
 }
 
 .home-crest img {
-  height: 60px;
+  height: 70px;
   width: auto;
-  min-width: 84px;
+  min-width: 98px;
 }
 
 /* Hero Copy Block */
@@ -249,7 +249,7 @@ body.page-home::before {
 /* Mobile crest sizing on Home (mobile menu uses unified #mobile-nav-dialog) */
 @media (max-width: 820px) {
   .home-crest img {
-    height: 48px;
-    min-width: 68px;
+    height: 54px;
+    min-width: 76px;
   }
 }

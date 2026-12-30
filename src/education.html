@@ -5,7 +5,7 @@
     <title>Education &amp; Credentials | Amogelang Ramatlo</title>
     <meta
       name="description"
-      content="Academic degrees, cloud and regulatory certifications, actuarial exams, and professional affiliations."
+      content="Academic degrees, cloud and regulatory certifications, and professional affiliations of Amogelang Ramatlo."
     />
     <link rel="stylesheet" href="/styles/pages/education.css" />
     <script type="module" src="/scripts/main.js"></script>
@@ -16,47 +16,53 @@
 
     <main id="main-content" class="page-main">
       <div class="container">
-        <header class="page-header">
-          <div class="page-header-copy">
-            <span class="eyebrow">Academic Foundation</span>
-            <h1>Education &amp; Credentials</h1>
-            <p class="lead">
-              Quantitative degrees across mathematics, statistics, finance, and data science, backed by industry certifications and professional memberships.
-            </p>
-          </div>
-        </header>
+        <div class="page-sheet">
+          <!-- 1. EDUCATION -->
+          <section class="sheet-section" aria-labelledby="education-heading">
+            <div class="banner-header">
+              <span class="eyebrow">Academic Foundation</span>
+              <div class="section-banner">
+                <h1 id="education-heading" class="section-banner-title">Education</h1>
+              </div>
+            </div>
 
-        <section aria-labelledby="degrees-heading">
-          <div class="section-heading">
-            <span class="eyebrow">Universities</span>
-            <h2 id="degrees-heading">Academic Degrees</h2>
-          </div>
-          <div id="degrees-grid" class="grid-4"></div>
-        </section>
+            <div id="degrees-grid" class="grid-4"></div>
+          </section>
 
-        <section class="section-block" aria-labelledby="certs-heading">
-          <div class="section-heading">
-            <span class="eyebrow">Verified Credentials</span>
-            <h2 id="certs-heading">Professional Certifications</h2>
-          </div>
-          <div id="certifications-grid" class="grid-3"></div>
-        </section>
+          <!-- 2. MEMBERSHIPS & CERTIFICATIONS -->
+          <section class="sheet-section" aria-labelledby="credentials-heading">
+            <div class="banner-header">
+              <span class="eyebrow">Verified Credentials &amp; Industry Bodies</span>
+              <div class="section-banner">
+                <h2 id="credentials-heading" class="section-banner-title">Memberships &amp; Certifications</h2>
+              </div>
+            </div>
 
-        <section class="section-block" aria-labelledby="achievements-heading">
-          <div class="section-heading">
-            <span class="eyebrow">Additional Milestones</span>
-            <h2 id="achievements-heading">Examinations &amp; Honours</h2>
-          </div>
-          <div id="achievements-list" class="achievements-list"></div>
-        </section>
+            <div class="credential-subsection">
+              <h3 class="credential-subheading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526" />
+                  <circle cx="12" cy="8" r="6" />
+                </svg>
+                <span>Professional Certifications</span>
+              </h3>
+              <div id="certifications-grid" class="grid-3"></div>
+            </div>
 
-        <section class="section-block" aria-labelledby="affiliations-heading">
-          <div class="section-heading">
-            <span class="eyebrow">Industry Bodies</span>
-            <h2 id="affiliations-heading">Professional Affiliations</h2>
-          </div>
-          <div id="affiliations-grid" class="grid-3"></div>
-        </section>
+            <div class="credential-subsection">
+              <h3 class="credential-subheading">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="4" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg>
+                <span>Professional Affiliations</span>
+              </h3>
+              <div id="affiliations-grid" class="grid-3"></div>
+            </div>
+          </section>
+        </div>
       </div>
     </main>
 

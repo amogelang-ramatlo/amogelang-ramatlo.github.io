@@ -1,6 +1,6 @@
 /**
- * Education page — renders Degrees, Certifications, Achievements, Affiliations,
- * and powers the native <dialog> redacted certificate preview modal.
+ * Education page — renders centered Degrees, corner-ribbon Certifications
+ * (with native <dialog> redacted preview), and Professional Affiliations.
  */
 
 import educationData from '../../data/education.json';
@@ -13,13 +13,13 @@ function renderDegrees() {
   grid.innerHTML = educationData.degrees
     .map(
       (deg) => `
-      <article class="card edu-card">
-        <div class="logo-mat">
+      <article class="edu-card">
+        <div class="edu-logo-wrap">
           <img src="${deg.logo}" alt="${deg.alt}" loading="lazy" />
         </div>
-        <time class="edu-period tabular">${deg.period}</time>
-        <h3 class="edu-degree">${deg.degree}</h3>
+        <h2 class="edu-degree">${deg.degree}</h2>
         <p class="edu-institution">${deg.institution}</p>
+        <time class="edu-period tabular">${deg.period}</time>
         <span class="edu-coursework-label">Relevant Coursework</span>
         <ul class="edu-coursework">
           ${deg.coursework.map((c) => `<li>${c}</li>`).join('')}
@@ -36,48 +36,27 @@ function renderCertifications() {
   grid.innerHTML = educationData.certifications
     .map(
       (cert) => `
-      <article class="card card-interactive credential-card">
-        <div class="credential-top">
-          <span class="tag">${cert.badge}</span>
-          <time class="edu-period tabular">${cert.year}</time>
-        </div>
-        <div class="logo-mat">
+      <article class="credential-card">
+        <span class="corner-ribbon corner-ribbon--cert">${cert.badge}</span>
+        <div class="credential-logo-mat">
           <img src="${cert.logo}" alt="${cert.alt}" loading="lazy" />
         </div>
-        <h3>${cert.title}</h3>
+        <h4 class="credential-title">${cert.title}</h4>
         <p class="credential-note">
           ${icon('lock')}
-          <span>Redacted preview available (sensitive info hidden)</span>
+          <span>Preview available (sensitive info hidden)</span>
         </p>
-        <div class="credential-actions">
+        <div class="credential-footer">
           <button
             type="button"
-            class="btn btn-primary"
+            class="credential-action"
             data-cert-trigger
             data-cert-title="${cert.fullTitle}"
             data-cert-img="${cert.previewImg}"
           >
-            ${icon('zoom-in')}
-            <span>Preview Certificate</span>
+            <span class="credential-action-circle">${icon('zoom-in')}</span>
+            <span>Preview</span>
           </button>
-        </div>
-      </article>`
-    )
-    .join('');
-}
-
-function renderAchievements() {
-  const list = document.getElementById('achievements-list');
-  if (!list) return;
-
-  list.innerHTML = educationData.achievements
-    .map(
-      (item) => `
-      <article class="card achievement-item">
-        <time class="achievement-year tabular">${item.year}</time>
-        <div class="achievement-copy">
-          <h3 class="achievement-title">${item.title}</h3>
-          ${item.note ? `<p class="achievement-note">${item.note}</p>` : ''}
         </div>
       </article>`
     )
@@ -91,22 +70,20 @@ function renderAffiliations() {
   grid.innerHTML = educationData.affiliations
     .map(
       (org) => `
-      <article class="card card-interactive credential-card">
-        <div class="credential-top">
-          <span class="tag">${org.badge}</span>
-        </div>
-        <div class="logo-mat">
+      <article class="credential-card">
+        <span class="corner-ribbon corner-ribbon--member">${org.badge}</span>
+        <div class="credential-logo-mat">
           <img src="${org.logo}" alt="${org.alt}" loading="lazy" />
         </div>
-        <h3>${org.title}</h3>
-        <div class="credential-actions">
+        <h4 class="credential-title">${org.title}</h4>
+        <div class="credential-footer">
           <a
             href="${org.url}"
             target="_blank"
             rel="noopener noreferrer"
-            class="btn btn-secondary"
+            class="credential-action"
           >
-            ${icon('external-link')}
+            <span class="credential-action-circle">${icon('external-link')}</span>
             <span>Official Site</span>
           </a>
         </div>
@@ -163,7 +140,6 @@ function initCertificateDialog() {
 document.addEventListener('DOMContentLoaded', () => {
   renderDegrees();
   renderCertifications();
-  renderAchievements();
   renderAffiliations();
   initCertificateDialog();
 });

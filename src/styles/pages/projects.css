@@ -1,4 +1,21 @@
-/* Projects page — Master-Detail & Grid Views */
+/* Projects page — Master-Detail & Grid Views inside unified .page-sheet */
+
+.projects-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.projects-heading-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
 
 .projects-view[hidden] {
   display: none;
@@ -7,7 +24,7 @@
 /* ── Master-Detail Split ────────────────────────────────────────────────── */
 .projects-split {
   display: grid;
-  grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 20.5rem) minmax(0, 1fr);
   gap: 1.5rem;
   align-items: start;
 }
@@ -25,11 +42,12 @@
   gap: 0.9rem;
   padding: 0.85rem;
   text-align: left;
-  background-color: var(--color-surface);
+  background-color: var(--color-bg);
   border: 1px solid var(--color-border);
+  border-left: 3px solid transparent;
   border-radius: var(--radius-md);
   cursor: pointer;
-  transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
 }
 
 .project-tile:hover {
@@ -37,8 +55,10 @@
 }
 
 .project-tile[aria-current="true"] {
+  background-color: var(--color-surface);
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-primary) 16%, transparent);
+  border-left-color: var(--color-primary);
+  box-shadow: var(--shadow-subtle);
 }
 
 .tile-thumb {
@@ -47,7 +67,7 @@
   border-radius: var(--radius-sm);
   object-fit: cover;
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   flex-shrink: 0;
 }
 
@@ -68,9 +88,21 @@
 
 /* Detail Panel */
 .project-detail {
+  padding: 1.5rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-bg);
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
+}
+
+/* Tags inside --color-bg containers use clean --color-surface pills */
+.project-tile:not([aria-current="true"]) .tag,
+.project-detail .tag,
+.project-grid-card .tag {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
 }
 
 .detail-media {
@@ -79,7 +111,7 @@
   border-radius: var(--radius-md);
   overflow: hidden;
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
 }
 
 .detail-media img {
@@ -104,17 +136,19 @@
 
 .detail-desc {
   color: var(--color-text-muted);
+  text-wrap: pretty;
 }
 
 .project-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  padding-top: 0.5rem;
+  padding-top: 0.35rem;
 }
 
 /* ── Grid View ──────────────────────────────────────────────────────────── */
 .project-grid-card {
+  background-color: var(--color-bg);
   display: flex;
   flex-direction: column;
   padding: 0;
@@ -125,7 +159,7 @@
 .project-grid-media {
   aspect-ratio: 16 / 10;
   border-bottom: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: var(--color-surface);
   overflow: hidden;
 }
 
@@ -160,6 +194,12 @@
   gap: 0.9rem;
   padding-top: 0.75rem;
   border-top: 1px solid var(--color-border);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-tile:hover {
+    transform: translateX(3px);
+  }
 }
 
 @media (max-width: 960px) {

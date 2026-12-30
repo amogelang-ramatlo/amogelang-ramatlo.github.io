@@ -25,7 +25,7 @@ Personal and professional portfolio showcasing work in **Data Science**, **Quant
 ├── .github/workflows/deploy.yml   # Automated Vite build -> GitHub Pages deploy
 ├── public/                        # Static root assets (favicons, WebP media, PDFs)
 ├── src/                           # Vite root (builds flat dist/*.html routes)
-│   ├── *.html                     # 7 pages: index, about, education, projects, skills, resume, contact
+│   ├── *.html                     # 7 pages: index, about, experience, education, projects, resume, contact
 │   ├── partials/                  # Shared head-common, header, and footer HTML fragments
 │   ├── styles/                    # tokens.css, base, layout, components, motion, pages/
 │   ├── scripts/                   # Shared main.js, icons.js, and per-page ES modules
@@ -40,7 +40,7 @@ Personal and professional portfolio showcasing work in **Data Science**, **Quant
 
 ## Key Features
 
-- **Bookmarkable Multi-Page Navigation:** Clean flat routes (`/`, `/about`, `/education`, `/projects`, `/skills`, `/resume`, `/contact`) with Cross-Document View Transitions and `?p=<slug>` deep-linking for individual projects.
+- **Bookmarkable Multi-Page Navigation:** Clean flat routes (`/`, `/about`, `/experience`, `/education`, `/projects`, `/resume`, `/contact`) with Cross-Document View Transitions and `?p=<slug>` deep-linking for individual projects.
 - **Theme System (No FOUC):** Render-blocking theme initializer applies saved preferences before first paint and swaps `ar-core-primary.svg` ↔ `ar-core-reversed.svg` automatically.
 - **Redacted Credential Viewer:** Native `<dialog>` modal previews redacted professional certificates (Azure AI-900, RE5) with Escape, close-button, and backdrop light-dismiss support.
 - **Structured Content Data:** Experience timeline (Universal Paper, Wits), projects, academic credentials, and skills live in `src/data/*.json` for easy maintenance.

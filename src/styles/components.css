@@ -3,6 +3,41 @@
    Pale Blue (--color-tint) pills live strictly on --color-surface containers.
    ========================================================================== */
 
+/* ── Signature Flanked Section Heading (─── TITLE ───) ──────────────────── */
+.section-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: clamp(1.75rem, 3vw, 2.35rem);
+}
+
+.section-banner-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.75rem, 2vw, 1.35rem);
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 1.05rem + 1.25vw, 1.95rem);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text);
+  text-align: center;
+}
+
+.section-banner-title::before,
+.section-banner-title::after {
+  content: "";
+  display: inline-block;
+  width: clamp(1.5rem, 6vw, 4.5rem);
+  height: 2.5px;
+  border-radius: 2px;
+  background-color: var(--color-primary);
+  flex-shrink: 0;
+}
+
 /* ── Surface Cards ──────────────────────────────────────────────────────── */
 .card {
   background-color: var(--color-surface);

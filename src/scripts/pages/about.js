@@ -1,9 +1,37 @@
 /**
- * About page — renders Work Experience timeline from JSON and token-styled Interests.
+ * About page — renders Domain Expertise, categorized Skills from skills.json,
+ * and muted-to-brand-color hover Interests grid.
  */
 
-import experienceData from '../../data/experience.json';
+import skillCategories from '../../data/skills.json';
 import { icon } from '../icons.js';
+
+const DOMAIN_EXPERTISE = [
+  {
+    category: 'Finance',
+    items: [
+      'Business Accounting & Economics',
+      'Corporate Finance',
+      'Investment & Portfolio Management',
+    ],
+  },
+  {
+    category: 'Risk & Actuarial',
+    items: [
+      'Actuarial Risk Modelling',
+      'Credit Risk Analysis',
+      'Stress Testing & Scenario Analysis',
+    ],
+  },
+  {
+    category: 'Analytics & AI',
+    items: [
+      'Statistical & Stochastic Modelling',
+      'Optimisation Techniques',
+      'GenAI & LLM Integration',
+    ],
+  },
+];
 
 const INTERESTS = [
   { title: 'Artificial Intelligence', icon: 'brain', tone: 'primary' },
@@ -13,59 +41,55 @@ const INTERESTS = [
   { title: 'Data Analysis', icon: 'line-chart', tone: 'warm' },
   { title: 'Report Writing', icon: 'file-text', tone: 'primary' },
   { title: 'Financial Modelling', icon: 'calculator', tone: 'secondary' },
-  { title: 'Data Visualisation', icon: 'bar-chart', tone: 'warm' },
+  { title: 'Data Visualisation', icon: 'bar-chart', tone: 'highlight' },
   { title: 'Investment & Financial Analysis', icon: 'trending-up', tone: 'primary' },
-  { title: 'Optimisation Methods', icon: 'sliders', tone: 'secondary' },
-  { title: 'Cloud Computing', icon: 'cloud', tone: 'primary' },
-  { title: 'Statistical Modelling', icon: 'sigma', tone: 'warm' },
+  { title: 'Optimisation Methods', icon: 'sliders', tone: 'warm' },
+  { title: 'Cloud Computing', icon: 'cloud', tone: 'secondary' },
+  { title: 'Statistical Modelling', icon: 'sigma', tone: 'highlight' },
 ];
 
-function renderExperience() {
-  const container = document.getElementById('experience-timeline');
+function renderDomainExpertise() {
+  const container = document.getElementById('domain-expertise');
   if (!container) return;
 
-  container.innerHTML = experienceData
-    .map((item) => {
-      const currentClass = item.current ? ' timeline-item--current' : '';
-      const statusBadge = item.current
-        ? '<span class="status-pill status-pill--live">Current</span>'
-        : '';
+  container.innerHTML = DOMAIN_EXPERTISE.map(
+    (group) => `
+      <div class="domain-group">
+        <h3 class="domain-title">${group.category}</h3>
+        <ul class="domain-items">
+          ${group.items.map((item) => `<li>${item}</li>`).join('')}
+        </ul>
+      </div>`
+  ).join('');
+}
 
-      const summaryHtml = item.summary
-        ? `<p class="experience-summary prose">${item.summary}</p>`
-        : '';
+function renderSkills() {
+  const container = document.getElementById('skills-categories');
+  if (!container) return;
 
-      const bulletsHtml = item.highlights?.length
-        ? `<ul class="experience-bullets prose">${item.highlights
-            .map((b) => `<li>${b}</li>`)
-            .join('')}</ul>`
-        : '';
-
-      const tagsHtml = item.tags?.length
-        ? `<div class="tag-list">${item.tags
-            .map((t) => `<span class="tag">${t}</span>`)
-            .join('')}</div>`
-        : '';
-
-      return `
-        <article class="timeline-item${currentClass}">
-          <div class="card">
-            <div class="experience-header">
-              <div>
-                <h3>${item.role}</h3>
-                <p class="experience-org">${item.organisation}</p>
-              </div>
-              <div class="experience-meta">
-                ${statusBadge}
-                <time class="experience-period tabular">${item.period}</time>
-              </div>
-            </div>
-            ${summaryHtml}
-            ${bulletsHtml}
-            ${tagsHtml}
-          </div>
-        </article>`;
-    })
+  container.innerHTML = skillCategories
+    .map(
+      (group) => `
+      <div class="skill-group">
+        <div class="skill-group-header">
+          <h3 class="skill-group-title">${group.category}</h3>
+          <span class="skill-group-count tabular">${group.items.length} technologies</span>
+        </div>
+        <div class="skill-grid">
+          ${group.items
+            .map(
+              (skill) => `
+              <div class="skill-tile">
+                <span class="skill-icon-wrap">
+                  <img src="${skill.icon}" alt="${skill.name}" width="28" height="28" loading="lazy" />
+                </span>
+                <span class="skill-name">${skill.name}</span>
+              </div>`
+            )
+            .join('')}
+        </div>
+      </div>`
+    )
     .join('');
 }
 
@@ -73,22 +97,17 @@ function renderInterests() {
   const container = document.getElementById('interests-grid');
   if (!container) return;
 
-  container.innerHTML = INTERESTS.map((item) => {
-    const toneClass =
-      item.tone === 'secondary'
-        ? ' interest-icon--secondary'
-        : item.tone === 'warm'
-          ? ' interest-icon--warm'
-          : '';
-    return `
-      <div class="card card-interactive interest-card">
-        <span class="interest-icon${toneClass}">${icon(item.icon)}</span>
+  container.innerHTML = INTERESTS.map(
+    (item) => `
+      <div class="interest-card interest-card--${item.tone}">
+        <span class="interest-icon">${icon(item.icon)}</span>
         <h3 class="interest-title">${item.title}</h3>
-      </div>`;
-  }).join('');
+      </div>`
+  ).join('');
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  renderExperience();
+  renderDomainExpertise();
+  renderSkills();
   renderInterests();
 });

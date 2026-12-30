@@ -65,46 +65,28 @@
     transform: translateY(1px);
   }
 
-  /* Native <dialog> entry & exit animation (certificates + unified mobile nav) */
-  dialog.modal-dialog,
-  dialog.mobile-nav-dialog {
-    opacity: 0;
-    transform: translateY(8px) scale(0.985);
-    transition:
-      opacity 0.2s ease-out,
-      transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-      display 0.2s,
-      overlay 0.2s;
-    transition-behavior: allow-discrete;
-  }
-
+  /* Native <dialog> smooth entry animation; instant clean dismissal prevents top-layer flex/backdrop flicker */
   dialog.modal-dialog[open],
   dialog.mobile-nav-dialog[open] {
     opacity: 1;
     transform: translateY(0) scale(1);
+    transition:
+      opacity 0.18s ease-out,
+      transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   @starting-style {
     dialog.modal-dialog[open],
     dialog.mobile-nav-dialog[open] {
       opacity: 0;
-      transform: translateY(8px) scale(0.985);
+      transform: translateY(6px) scale(0.99);
     }
-  }
-
-  dialog.modal-dialog::backdrop,
-  dialog.mobile-nav-dialog::backdrop {
-    opacity: 0;
-    transition:
-      opacity 0.2s ease-out,
-      display 0.2s,
-      overlay 0.2s;
-    transition-behavior: allow-discrete;
   }
 
   dialog.modal-dialog[open]::backdrop,
   dialog.mobile-nav-dialog[open]::backdrop {
     opacity: 1;
+    transition: opacity 0.18s ease-out;
   }
 
   @starting-style {

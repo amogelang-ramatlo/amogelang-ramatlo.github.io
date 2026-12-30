@@ -189,17 +189,21 @@
 }
 
 .project-grid-media {
-  aspect-ratio: 16 / 10;
-  border-bottom: 1px solid var(--color-border);
+  aspect-ratio: 16 / 9;
+  margin: 0.9rem 0.9rem 0.2rem;
+  border-radius: calc(var(--radius-lg) - 6px);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 16%, var(--color-border));
   background-color: var(--color-surface);
+  box-shadow: var(--shadow-subtle);
   overflow: hidden;
-  margin-bottom: 0.35rem;
 }
 
 .project-grid-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .project-grid-meta {
@@ -288,6 +292,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .project-tile:hover {
     transform: translateX(3px);
+  }
+
+  .project-grid-card:hover .project-grid-media img {
+    transform: scale(1.03);
   }
 }
 

@@ -51,9 +51,20 @@
   ],
   "certifications": [
     {
+      "title": "AWS Certified: Cloud Practitioner",
+      "fullTitle": "Amazon Web Services (AWS): Certified Cloud Practitioner (Code: CLF-C02)",
+      "year": "2026",
+      "code": "CLF-C02",
+      "badge": "Certificate",
+      "logo": "/images/education/logo-cert-aws-clf.webp",
+      "alt": "AWS Certified Cloud Practitioner badge",
+      "previewImg": null
+    },
+    {
       "title": "MS Certified: Azure AI Fundamentals",
       "fullTitle": "Microsoft Certified: Azure AI Fundamentals (Code: AI-900)",
       "year": "2025",
+      "code": "AI-900",
       "badge": "Certificate",
       "logo": "/images/education/logo-cert-ai900.svg",
       "alt": "Microsoft Azure AI Fundamentals badge",
@@ -63,6 +74,7 @@
       "title": "Regulatory Examination (RE5)",
       "fullTitle": "Regulatory Examination: Representatives in all Categories of FSPs (RE5)",
       "year": "2024",
+      "code": "RE5",
       "badge": "Certificate",
       "logo": "/images/education/logo-cert-fsca.webp",
       "alt": "FSCA Regulatory Examination badge",

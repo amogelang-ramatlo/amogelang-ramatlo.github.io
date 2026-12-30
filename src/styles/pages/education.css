@@ -1,6 +1,6 @@
 /* ==========================================================================
-   EDUCATION PAGE — Original main Layout Refined with Modern Analytical Tokens
-   Centered degree cards + diagonal corner-ribbon credential cards + <dialog>
+   EDUCATION PAGE — CSS Subgrid Alignment + Original Corner-Ribbon Credentials
+   Aligns logo, degree, institution, year, and coursework cleanly across siblings.
    Zero hardcoded hex codes.
    ========================================================================== */
 
@@ -8,18 +8,27 @@
   margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
 }
 
-/* ── Academic Degrees (Centered 4-Column Cards like original main) ──────── */
+/* ── Academic Degrees (CSS Subgrid locks all 6 internal rows across siblings) */
+#degrees-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: 1.25rem;
+  row-gap: 0.45rem;
+}
+
 .edu-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  grid-row: span 6;
+  display: grid;
+  /* Same-cascade fallback before subgrid */
+  grid-template-rows: auto auto auto auto auto 1fr;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-items: start;
   text-align: center;
-  gap: 0.45rem;
-  height: 100%;
-  padding: 1.6rem 1.15rem;
+  padding: 1.6rem 1.1rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -55,27 +64,30 @@
   font-weight: var(--font-weight-bold);
   line-height: 1.3;
   color: var(--color-primary);
+  align-self: center;
 }
 
 .edu-institution {
   font-size: var(--text-supporting);
   font-weight: var(--font-weight-medium);
   color: var(--color-text);
+  line-height: 1.35;
+  align-self: center;
 }
 
 .edu-period {
   font-size: var(--text-supporting);
   font-style: italic;
   color: var(--color-text-muted);
-  margin-bottom: 0.5rem;
+  padding-bottom: 0.55rem;
+  align-self: end;
 }
 
 .edu-coursework-label {
   display: inline-block;
-  margin-top: auto;
   padding-top: 0.35rem;
   padding-bottom: 0.35rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.25rem;
   border-bottom: 2px solid color-mix(in srgb, var(--color-accent-highlight) 55%, var(--color-border));
   font-family: var(--font-heading);
   font-size: var(--text-label);
@@ -83,6 +95,7 @@
   text-transform: uppercase;
   letter-spacing: var(--tracking-label);
   color: var(--color-text);
+  align-self: end;
 }
 
 .edu-coursework {
@@ -91,9 +104,10 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.32rem;
   font-size: var(--text-supporting);
   color: var(--color-text-muted);
+  line-height: 1.4;
 }
 
 /* ── Memberships & Certifications Subsections ───────────────────────────── */
@@ -118,7 +132,23 @@
   flex-shrink: 0;
 }
 
-/* Original-style Centered Credential Card with 45° Corner Ribbon */
+/* Subgrid-aligned Certification & Affiliation Cards */
+#certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 1.5rem;
+  row-gap: 0.75rem;
+}
+
+#certifications-grid .credential-card {
+  grid-row: span 4;
+  display: grid;
+  grid-template-rows: auto auto auto auto;
+  grid-template-rows: subgrid;
+  justify-items: center;
+  align-items: start;
+}
+
 .credential-card {
   position: relative;
   overflow: hidden;
@@ -131,7 +161,7 @@
   padding: 1.75rem 1.35rem 1.25rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
@@ -171,7 +201,7 @@
   width: 10.5rem;
   height: 9.25rem;
   margin-top: 0.5rem;
-  margin-bottom: 0.45rem;
+  margin-bottom: 0.35rem;
   padding: 0.85rem;
   border-radius: var(--radius-sm);
   background-color: var(--brand-pure-white);
@@ -195,6 +225,7 @@
   line-height: 1.35;
   color: var(--color-text);
   margin: 0;
+  align-self: center;
 }
 
 .credential-note {
@@ -204,16 +235,21 @@
   gap: 0.4rem;
   font-size: var(--text-label);
   color: var(--color-text-muted);
+  align-self: center;
 }
 
 .credential-note svg {
-  width: 0.9rem;
-  height: 0.9rem;
+  width: 0.95rem;
+  height: 0.95rem;
   color: var(--color-accent-highlight);
   flex-shrink: 0;
 }
 
-/* Signature Circular-Icon Footer Action from original main */
+.credential-note--verified svg {
+  color: var(--color-secondary);
+}
+
+/* Signature Circular-Icon Footer Action */
 .credential-footer {
   width: 100%;
   margin-top: auto;
@@ -221,9 +257,11 @@
   border-top: 1px solid var(--color-border);
   display: flex;
   justify-content: center;
+  align-self: end;
 }
 
-.credential-action {
+.credential-action,
+.credential-status {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -234,9 +272,16 @@
   color: var(--color-primary);
   font-size: var(--text-supporting);
   font-weight: var(--font-weight-semibold);
-  cursor: pointer;
   text-decoration: none;
   transition: color 0.2s ease;
+}
+
+.credential-action {
+  cursor: pointer;
+}
+
+.credential-status {
+  color: var(--color-secondary);
 }
 
 .credential-action-circle {
@@ -249,6 +294,11 @@
   align-items: center;
   justify-content: center;
   transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.credential-action-circle--teal {
+  background-color: color-mix(in srgb, var(--color-secondary) 14%, var(--color-surface));
+  color: var(--color-secondary);
 }
 
 .credential-action-circle svg {
@@ -273,5 +323,39 @@
 
   .credential-action:hover .credential-action-circle {
     transform: scale(1.08);
+  }
+}
+
+@media (max-width: 1024px) {
+  #degrees-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 0.45rem;
+  }
+
+  .edu-card {
+    margin-bottom: 0.85rem;
+  }
+
+  #certifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #certifications-grid .credential-card {
+    margin-bottom: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  #degrees-grid,
+  #certifications-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.25rem;
+  }
+
+  .edu-card,
+  #certifications-grid .credential-card {
+    grid-row: auto;
+    grid-template-rows: auto;
+    row-gap: 0.5rem;
   }
 }

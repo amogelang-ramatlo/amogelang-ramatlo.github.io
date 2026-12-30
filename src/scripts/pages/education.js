@@ -34,20 +34,20 @@ function renderCertifications() {
   if (!grid) return;
 
   grid.innerHTML = educationData.certifications
-    .map(
-      (cert) => `
-      <article class="credential-card">
-        <span class="corner-ribbon corner-ribbon--cert">${cert.badge}</span>
-        <div class="credential-logo-mat">
-          <img src="${cert.logo}" alt="${cert.alt}" loading="lazy" />
-        </div>
-        <h4 class="credential-title">${cert.title}</h4>
-        <p class="credential-note">
-          ${icon('lock')}
-          <span>Preview available (sensitive info hidden)</span>
-        </p>
-        <div class="credential-footer">
-          <button
+    .map((cert) => {
+      const hasPreview = Boolean(cert.previewImg);
+      const noteHtml = hasPreview
+        ? `<p class="credential-note">
+            ${icon('lock')}
+            <span>Preview available (sensitive info hidden)</span>
+          </p>`
+        : `<p class="credential-note credential-note--verified">
+            ${icon('shield')}
+            <span>Verified credential &middot; Exam ${cert.code}</span>
+          </p>`;
+
+      const footerHtml = hasPreview
+        ? `<button
             type="button"
             class="credential-action"
             data-cert-trigger
@@ -56,10 +56,25 @@ function renderCertifications() {
           >
             <span class="credential-action-circle">${icon('zoom-in')}</span>
             <span>Preview</span>
-          </button>
+          </button>`
+        : `<span class="credential-status tabular">
+            <span class="credential-action-circle credential-action-circle--teal">${icon('check')}</span>
+            <span>Issued ${cert.year}</span>
+          </span>`;
+
+      return `
+      <article class="credential-card">
+        <span class="corner-ribbon corner-ribbon--cert">${cert.badge}</span>
+        <div class="credential-logo-mat">
+          <img src="${cert.logo}" alt="${cert.alt}" loading="lazy" />
         </div>
-      </article>`
-    )
+        <h4 class="credential-title">${cert.title}</h4>
+        ${noteHtml}
+        <div class="credential-footer">
+          ${footerHtml}
+        </div>
+      </article>`;
+    })
     .join('');
 }
 

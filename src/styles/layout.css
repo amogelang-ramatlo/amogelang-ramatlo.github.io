@@ -12,21 +12,21 @@
     0 8px 24px -12px color-mix(in srgb, var(--color-text) 10%, transparent);
   --shadow-elevated: 0 4px 12px color-mix(in srgb, var(--color-text) 6%, transparent),
     0 18px 36px -14px color-mix(in srgb, var(--color-text) 14%, transparent);
-  --sheet-bg: color-mix(in srgb, var(--color-surface) 72%, transparent);
-  --inner-card-bg: color-mix(in srgb, var(--color-bg) 50%, transparent);
+  --sheet-bg: color-mix(in srgb, var(--color-surface) 58%, transparent);
+  --inner-card-bg: color-mix(in srgb, var(--color-bg) 42%, transparent);
   --mobile-nav-bg: color-mix(in srgb, var(--color-bg) 74%, transparent);
 }
 
 :root[data-theme="dark"] {
-  --sheet-bg: color-mix(in srgb, var(--color-surface) 56%, transparent);
-  --inner-card-bg: color-mix(in srgb, var(--color-bg) 36%, transparent);
+  --sheet-bg: color-mix(in srgb, var(--color-surface) 38%, transparent);
+  --inner-card-bg: color-mix(in srgb, var(--color-bg) 42%, transparent);
   --mobile-nav-bg: color-mix(in srgb, var(--color-bg) 72%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --sheet-bg: color-mix(in srgb, var(--color-surface) 56%, transparent);
-    --inner-card-bg: color-mix(in srgb, var(--color-bg) 36%, transparent);
+    --sheet-bg: color-mix(in srgb, var(--color-surface) 38%, transparent);
+    --inner-card-bg: color-mix(in srgb, var(--color-bg) 42%, transparent);
     --mobile-nav-bg: color-mix(in srgb, var(--color-bg) 72%, transparent);
   }
 }
@@ -230,11 +230,11 @@
   padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2.75rem, 5vw, 4.25rem);
 }
 
-/* Unified sheer frosted surface sheet (lets constellation show gently while keeping WCAG AA contrast) */
+/* Unified sheer frosted surface sheet (light 3px blur preserves fine constellation geometry) */
 .page-sheet {
   background-color: var(--sheet-bg);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
   border: 1px solid color-mix(in srgb, var(--color-border) 88%, transparent);
   border-radius: clamp(1.15rem, 2.5vw, 1.5rem);
   padding: clamp(1.75rem, 4vw, 3.25rem);

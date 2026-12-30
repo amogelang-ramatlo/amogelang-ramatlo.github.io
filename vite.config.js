@@ -32,14 +32,17 @@ function htmlPartialsPlugin() {
 
   return {
     name: 'html-partials',
-    transformIndexHtml(html) {
-      return html.replace(includePattern, (_, relPath) => {
-        const fullPath = path.resolve(srcDir, relPath);
-        if (!fs.existsSync(fullPath)) {
-          throw new Error(`HTML partial not found: ${fullPath}`);
-        }
-        return fs.readFileSync(fullPath, 'utf-8');
-      });
+    transformIndexHtml: {
+      order: 'pre',
+      handler(html) {
+        return html.replace(includePattern, (_, relPath) => {
+          const fullPath = path.resolve(srcDir, relPath);
+          if (!fs.existsSync(fullPath)) {
+            throw new Error(`HTML partial not found: ${fullPath}`);
+          }
+          return fs.readFileSync(fullPath, 'utf-8');
+        });
+      },
     },
     handleHotUpdate({ file, server }) {
       const partialsDir = path.resolve(srcDir, 'partials');

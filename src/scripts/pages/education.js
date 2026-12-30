@@ -12,10 +12,17 @@ function renderDegrees() {
 
   grid.innerHTML = educationData.degrees
     .map(
-      (deg) => `
+      (deg, idx) => `
       <article class="edu-card">
         <div class="edu-logo-wrap">
-          <img src="${deg.logo}" alt="${deg.alt}" loading="lazy" />
+          <img
+            src="${deg.logo}"
+            alt="${deg.alt}"
+            width="73"
+            height="116"
+            ${idx === 0 ? 'fetchpriority="high"' : ''}
+            decoding="async"
+          />
         </div>
         <h2 class="edu-degree">${deg.degree}</h2>
         <p class="edu-institution">${deg.institution}</p>
@@ -66,7 +73,7 @@ function renderCertifications() {
       <article class="credential-card">
         <span class="corner-ribbon corner-ribbon--cert">${cert.badge}</span>
         <div class="credential-logo-mat">
-          <img src="${cert.logo}" alt="${cert.alt}" loading="lazy" />
+          <img src="${cert.logo}" alt="${cert.alt}" loading="lazy" decoding="async" />
         </div>
         <h4 class="credential-title">${cert.title}</h4>
         ${noteHtml}
@@ -88,7 +95,7 @@ function renderAffiliations() {
       <article class="credential-card">
         <span class="corner-ribbon corner-ribbon--member">${org.badge}</span>
         <div class="credential-logo-mat">
-          <img src="${org.logo}" alt="${org.alt}" loading="lazy" />
+          <img src="${org.logo}" alt="${org.alt}" loading="lazy" decoding="async" />
         </div>
         <h4 class="credential-title">${org.title}</h4>
         <div class="credential-footer">

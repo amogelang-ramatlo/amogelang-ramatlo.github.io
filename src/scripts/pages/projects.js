@@ -55,6 +55,7 @@ function syncUrlSlug(slug) {
 
 const ProjectsPage = {
   activeIndex: 0,
+  gridRendered: false,
 
   init() {
     this.selectorEl = document.getElementById('project-selector-list');
@@ -69,7 +70,6 @@ const ProjectsPage = {
 
     this.activeIndex = resolveInitialIndex();
     this.renderSelector();
-    this.renderGrid();
     this.renderDetail(this.activeIndex, false);
     this.bindEvents();
   },
@@ -90,7 +90,7 @@ const ProjectsPage = {
             class="tile-thumb"
             width="72"
             height="56"
-            loading="lazy"
+            decoding="async"
           />
           <span class="tile-body">
             <span class="tile-title">${p.shortTitle}</span>
@@ -123,7 +123,14 @@ const ProjectsPage = {
 
     this.detailEl.innerHTML = `
       <div class="detail-media">
-        <img src="${p.img}" alt="${p.shortTitle} preview" width="960" height="540" />
+        <img
+          src="${p.img}"
+          alt="${p.shortTitle} preview"
+          width="960"
+          height="540"
+          fetchpriority="high"
+          decoding="async"
+        />
       </div>
       <div class="detail-header">
         <div>
@@ -155,6 +162,8 @@ const ProjectsPage = {
   },
 
   renderGrid() {
+    if (this.gridRendered) return;
+    this.gridRendered = true;
     this.gridEl.innerHTML = projects
       .map(
         (p, idx) => `
@@ -164,8 +173,8 @@ const ProjectsPage = {
               src="${p.img}"
               alt="${p.shortTitle} preview"
               width="640"
-              height="400"
-              loading="lazy"
+              height="360"
+              decoding="async"
             />
           </div>
           <div class="project-grid-meta">
@@ -208,6 +217,9 @@ const ProjectsPage = {
 
   switchView(view) {
     const isDetail = view === 'detail';
+    if (!isDetail) {
+      this.renderGrid();
+    }
     this.detailView.hidden = !isDetail;
     this.gridView.hidden = isDetail;
     this.btnDetail?.setAttribute('aria-pressed', String(isDetail));

@@ -40,5 +40,35 @@
 <!-- Wait until above-the-fold main content is parsed before cross-document view transitions -->
 <link rel="expect" href="#main-content" blocking="render" />
 
+<!-- Speculative prefetch/prerender for near-instant multi-page navigation (progressive enhancement) -->
+<script type="speculationrules">
+  {
+    "prefetch": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/docs/*" } },
+            { "not": { "selector_matches": "[download]" } }
+          ]
+        },
+        "eagerness": "eager"
+      }
+    ],
+    "prerender": [
+      {
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": "/docs/*" } },
+            { "not": { "selector_matches": "[download]" } }
+          ]
+        },
+        "eagerness": "moderate"
+      }
+    ]
+  }
+</script>
+
 <!-- Core stylesheet (imports tokens.css first) -->
 <link rel="stylesheet" href="/styles/main.css" />

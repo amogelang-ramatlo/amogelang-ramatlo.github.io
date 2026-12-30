@@ -1,0 +1,49 @@
+[
+  {
+    "slug": "digital-portfolio",
+    "shortTitle": "Personal Portfolio Architecture",
+    "title": "Modern Analytical Portfolio: Modular Multi-Page Architecture with Vite & Design Tokens",
+    "type": "Web Engineering / Design Systems",
+    "status": "Live",
+    "desc": "A fast, modular multi-page portfolio built with Vite, semantic HTML partials, vanilla ES modules, and the Modern Analytical design token system. Features automatic Light/Dark theme switching, native Cross-Document View Transitions, accessible native dialogs, and serverless Web3Forms contact routing.",
+    "stack": ["HTML5", "CSS3", "JavaScript", "Vite", "Design Tokens", "Web3Forms"],
+    "img": "/images/projects/portfolio-preview.webp",
+    "imgThumb": "/images/projects/portfolio-thumb.webp",
+    "demoLink": "/",
+    "demoLabel": "Current Site",
+    "isCurrentSite": true,
+    "githubLink": "https://github.com/amogelang-ramatlo/amogelang-ramatlo.github.io"
+  },
+  {
+    "slug": "covid-19-explorer",
+    "shortTitle": "Coronavirus Dashboard",
+    "title": "Visualising Coronavirus Dynamics: Spatiotemporal Animation & Interactive Shiny Dashboard",
+    "type": "Data Science & Visualisation",
+    "status": "Completed",
+    "desc": "An end-to-end data engineering and visualisation project built in R to analyse global transmission dynamics. Combines a spatiotemporal animation capturing viral spread over time with an interactive R Shiny application for regional exploration.",
+    "stack": ["R", "Shiny", "Tidyverse"],
+    "img": "/images/projects/covid-analysis-large.webp",
+    "imgThumb": "/images/projects/covid-analysis-thumb.webp",
+    "demoLink": "https://amogelang-ramatlo.shinyapps.io/covid-19-explorer/",
+    "demoLabel": "Live Demo",
+    "demoIcon": "external-link",
+    "isCurrentSite": false,
+    "githubLink": "https://github.com/amogelang-ramatlo/covid-19-explorer"
+  },
+  {
+    "slug": "medical-cost-volatility",
+    "shortTitle": "Medical Cost Classification",
+    "title": "Predictive Modelling of Medical Cost Volatility: Benchmarking SVM & Neural Network Architectures",
+    "type": "Machine Learning / Statistical Research",
+    "status": "Completed",
+    "desc": "A comparative classification study predicting medical cost risk tiers across a 1,000-observation insurance dataset. Combines thorough exploratory analysis with tuned SVM and Neural Network models evaluated via F1 Score, AUROC, and AUPRC.",
+    "stack": ["SVM", "Neural Networks", "R", "Tidyverse", "LaTeX"],
+    "img": "/images/projects/medical-costs-large.webp",
+    "imgThumb": "/images/projects/medical-costs-thumb.webp",
+    "demoLink": "/docs/predict-medical-costs.pdf",
+    "demoLabel": "View Report",
+    "demoIcon": "file-text",
+    "isCurrentSite": false,
+    "githubLink": "https://github.com/amogelang-ramatlo/med-cost-benchmarking"
+  }
+]

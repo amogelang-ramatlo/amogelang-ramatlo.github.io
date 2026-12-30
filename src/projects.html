@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- @include partials/head-common.html -->
+    <title>Projects | Amogelang Ramatlo</title>
+    <meta
+      name="description"
+      content="Selected data science, machine learning, quantitative modelling, and web engineering projects."
+    />
+    <link rel="stylesheet" href="/styles/pages/projects.css" />
+    <script type="module" src="/scripts/main.js"></script>
+    <script type="module" src="/scripts/pages/projects.js"></script>
+  </head>
+  <body>
+    <!-- @include partials/header.html -->
+
+    <main id="main-content" class="page-main">
+      <div class="container">
+        <header class="page-header">
+          <div class="page-header-copy">
+            <span class="eyebrow">Selected Work</span>
+            <h1>Projects</h1>
+            <p class="lead">
+              Applied machine learning, statistical visualisations, and web engineering. Each project supports direct bookmarking.
+            </p>
+          </div>
+
+          <div class="segmented-toggle" role="group" aria-label="Project layout view">
+            <button
+              type="button"
+              id="btn-detail"
+              class="segmented-btn"
+              aria-pressed="true"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="8" x2="21" y1="6" y2="6" />
+                <line x1="8" x2="21" y1="12" y2="12" />
+                <line x1="8" x2="21" y1="18" y2="18" />
+                <line x1="3" x2="3.01" y1="6" y2="6" />
+                <line x1="3" x2="3.01" y1="12" y2="12" />
+                <line x1="3" x2="3.01" y1="18" y2="18" />
+              </svg>
+              <span>Detail</span>
+            </button>
+            <button
+              type="button"
+              id="btn-grid"
+              class="segmented-btn"
+              aria-pressed="false"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="7" height="7" x="3" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="3" rx="1" />
+                <rect width="7" height="7" x="14" y="14" rx="1" />
+                <rect width="7" height="7" x="3" y="14" rx="1" />
+              </svg>
+              <span>Grid</span>
+            </button>
+          </div>
+        </header>
+
+        <section id="view-detail" class="projects-view" aria-label="Project detail view">
+          <div class="projects-split">
+            <div id="project-selector-list" class="project-selector" aria-label="Choose a project"></div>
+            <article id="project-detail-panel" class="card project-detail" aria-live="polite"></article>
+          </div>
+        </section>
+
+        <section id="view-grid" class="projects-view" aria-label="Project grid view" hidden>
+          <div id="project-grid-list" class="grid-3"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- @include partials/footer.html -->
+  </body>
+</html>

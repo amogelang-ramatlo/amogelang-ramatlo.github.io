@@ -1,0 +1,41 @@
+[
+  {
+    "category": "Languages & Databases",
+    "items": [
+      { "name": "Python", "icon": "/images/skills/language-python.svg" },
+      { "name": "R", "icon": "/images/skills/language-r.svg" },
+      { "name": "C++", "icon": "/images/skills/language-cpp.svg" },
+      { "name": "MySQL", "icon": "/images/skills/language-mysql.svg" },
+      { "name": "SAS", "icon": "/images/skills/language-sas.svg" },
+      { "name": "JavaScript", "icon": "/images/skills/language-javascript.svg" },
+      { "name": "HTML5", "icon": "/images/skills/language-html.svg" },
+      { "name": "CSS3", "icon": "/images/skills/language-css.svg" }
+    ]
+  },
+  {
+    "category": "Frameworks & Libraries",
+    "items": [
+      { "name": "PyTorch", "icon": "/images/skills/framework-pytorch.svg" },
+      { "name": "TensorFlow", "icon": "/images/skills/framework-tensorflow.svg" },
+      { "name": "Keras", "icon": "/images/skills/framework-keras.svg" },
+      { "name": "Scikit-Learn", "icon": "/images/skills/framework-scikitlearn.svg" },
+      { "name": "Tidyverse", "icon": "/images/skills/framework-tidyverse.svg" },
+      { "name": "Shiny", "icon": "/images/skills/framework-shiny.svg" },
+      { "name": "OpenCV", "icon": "/images/skills/framework-opencv.svg" },
+      { "name": "Bootstrap", "icon": "/images/skills/framework-bootstrap.svg" }
+    ]
+  },
+  {
+    "category": "Tools & Platforms",
+    "items": [
+      { "name": "Git / GitHub", "icon": "/images/skills/tool-git.svg" },
+      { "name": "Azure", "icon": "/images/skills/tool-azure.svg" },
+      { "name": "Databricks", "icon": "/images/skills/tool-databricks.svg" },
+      { "name": "Docker", "icon": "/images/skills/tool-docker.svg" },
+      { "name": "Power BI", "icon": "/images/skills/tool-powerbi.svg" },
+      { "name": "Excel", "icon": "/images/skills/tool-excel.svg" },
+      { "name": "Jupyter", "icon": "/images/skills/tool-jupyter.svg" },
+      { "name": "VS Code", "icon": "/images/skills/tool-vscode.svg" }
+    ]
+  }
+]

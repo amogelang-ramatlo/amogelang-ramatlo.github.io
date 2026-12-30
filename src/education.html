@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- @include partials/head-common.html -->
+    <title>Education &amp; Credentials | Amogelang Ramatlo</title>
+    <meta
+      name="description"
+      content="Academic degrees, cloud and regulatory certifications, actuarial exams, and professional affiliations."
+    />
+    <link rel="stylesheet" href="/styles/pages/education.css" />
+    <script type="module" src="/scripts/main.js"></script>
+    <script type="module" src="/scripts/pages/education.js"></script>
+  </head>
+  <body>
+    <!-- @include partials/header.html -->
+
+    <main id="main-content" class="page-main">
+      <div class="container">
+        <header class="page-header">
+          <div class="page-header-copy">
+            <span class="eyebrow">Academic Foundation</span>
+            <h1>Education &amp; Credentials</h1>
+            <p class="lead">
+              Quantitative degrees across mathematics, statistics, finance, and data science, backed by industry certifications and professional memberships.
+            </p>
+          </div>
+        </header>
+
+        <section aria-labelledby="degrees-heading">
+          <div class="section-heading">
+            <span class="eyebrow">Universities</span>
+            <h2 id="degrees-heading">Academic Degrees</h2>
+          </div>
+          <div id="degrees-grid" class="grid-4"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="certs-heading">
+          <div class="section-heading">
+            <span class="eyebrow">Verified Credentials</span>
+            <h2 id="certs-heading">Professional Certifications</h2>
+          </div>
+          <div id="certifications-grid" class="grid-3"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="achievements-heading">
+          <div class="section-heading">
+            <span class="eyebrow">Additional Milestones</span>
+            <h2 id="achievements-heading">Examinations &amp; Honours</h2>
+          </div>
+          <div id="achievements-list" class="achievements-list"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="affiliations-heading">
+          <div class="section-heading">
+            <span class="eyebrow">Industry Bodies</span>
+            <h2 id="affiliations-heading">Professional Affiliations</h2>
+          </div>
+          <div id="affiliations-grid" class="grid-3"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Native accessible modal dialog for redacted certificate previews -->
+    <dialog
+      id="cert-modal"
+      class="modal-dialog"
+      closedby="any"
+      aria-labelledby="cert-modal-title"
+    >
+      <div class="modal-header">
+        <h1 id="cert-modal-title" class="modal-title">Certificate Preview</h1>
+        <form method="dialog">
+          <button type="submit" class="icon-btn" aria-label="Close certificate preview" autofocus>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="modal-body">
+        <p class="modal-notice">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+          </svg>
+          <span>Redacted preview — sensitive personal identifiers have been hidden for privacy.</span>
+        </p>
+        <img id="cert-modal-image" class="modal-image" src="" alt="Redacted certificate preview" />
+      </div>
+    </dialog>
+
+    <!-- @include partials/footer.html -->
+  </body>
+</html>

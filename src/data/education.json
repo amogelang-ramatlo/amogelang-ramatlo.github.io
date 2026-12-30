@@ -1,0 +1,103 @@
+{
+  "degrees": [
+    {
+      "degree": "Master of Science (Data Science)",
+      "institution": "University of Cape Town",
+      "period": "2025 – 2026",
+      "logo": "/images/education/logo-uct.webp",
+      "alt": "University of Cape Town logo",
+      "coursework": [
+        "Applied Time Series Analysis",
+        "Database Management",
+        "Machine & Deep Learning"
+      ]
+    },
+    {
+      "degree": "Bachelor of Commerce (Statistics & Data Science)",
+      "institution": "University of Pretoria",
+      "period": "2021 – 2024",
+      "logo": "/images/education/logo-tuks.webp",
+      "alt": "University of Pretoria logo",
+      "coursework": [
+        "Applications of Data Science",
+        "Financial Mathematics & Engineering",
+        "Statistical Analysis"
+      ]
+    },
+    {
+      "degree": "Bachelor of Science Honours (Mathematics)",
+      "institution": "University of the Witwatersrand",
+      "period": "2020 – 2021",
+      "logo": "/images/education/logo-wits.webp",
+      "alt": "University of the Witwatersrand logo",
+      "coursework": [
+        "Functional Analysis",
+        "Measure Theory",
+        "Reporting & Presenting"
+      ]
+    },
+    {
+      "degree": "Bachelor of Science (Mathematics of Finance)",
+      "institution": "University of the Witwatersrand",
+      "period": "2016 – 2019",
+      "logo": "/images/education/logo-wits.webp",
+      "alt": "University of the Witwatersrand logo",
+      "coursework": [
+        "Economic Science",
+        "Numerical & Optimisation Methods",
+        "Mathematical Analysis"
+      ]
+    }
+  ],
+  "certifications": [
+    {
+      "title": "MS Certified: Azure AI Fundamentals",
+      "fullTitle": "Microsoft Certified: Azure AI Fundamentals (Code: AI-900)",
+      "year": "2025",
+      "badge": "Certificate",
+      "logo": "/images/education/logo-cert-ai900.svg",
+      "alt": "Microsoft Azure AI Fundamentals badge",
+      "previewImg": "/images/education/certificate-ai900.webp"
+    },
+    {
+      "title": "Regulatory Examination (RE5)",
+      "fullTitle": "Regulatory Examination: Representatives in all Categories of FSPs (RE5)",
+      "year": "2024",
+      "badge": "Certificate",
+      "logo": "/images/education/logo-cert-fsca.webp",
+      "alt": "FSCA Regulatory Examination badge",
+      "previewImg": "/images/education/certificate-re5.webp"
+    }
+  ],
+  "achievements": [
+    {
+      "year": "2026",
+      "title": "Amazon Web Services (AWS): Certified Cloud Practitioner"
+    },
+    {
+      "year": "2026",
+      "title": "Actuarial Board Examinations (Passed) — A111, A211 & A213"
+    },
+    {
+      "year": "2019",
+      "title": "Certificate of First Class, University of the Witwatersrand",
+      "note": "Awarded to students achieving above 75% for a module"
+    }
+  ],
+  "affiliations": [
+    {
+      "title": "Actuarial Society of South Africa",
+      "badge": "Member",
+      "logo": "/images/education/logo-assoc-assa.svg",
+      "alt": "Actuarial Society of South Africa logo",
+      "url": "https://www.actuarialsociety.org.za/"
+    },
+    {
+      "title": "South African Statistical Association",
+      "badge": "Member",
+      "logo": "/images/education/logo-assoc-sasa.webp",
+      "alt": "South African Statistical Association logo",
+      "url": "https://www.sastat.org/"
+    }
+  ]
+}

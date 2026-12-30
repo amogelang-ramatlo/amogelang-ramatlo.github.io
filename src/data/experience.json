@@ -1,0 +1,27 @@
+[
+  {
+    "id": "universal-paper",
+    "role": "Junior AI & Data Associate",
+    "organisation": "Universal Paper",
+    "period": "July 2026 – Present",
+    "location": "Gauteng, South Africa",
+    "current": true,
+    "highlights": [
+      "Analysed manufacturing metrics (OEE, downtime, waste) to identify and execute process improvement opportunities across production, procurement, and maintenance.",
+      "Automated dashboard reporting solutions and integrated AI outputs into business dashboards, reducing manual reporting effort.",
+      "Researched, validated, and deployed proof-of-concept AI tools to modernise manufacturing analytics and support continuous business process automation."
+    ],
+    "tags": ["Python", "Power BI", "SQL", "GenAI / LLMs", "Manufacturing Analytics"]
+  },
+  {
+    "id": "wits-tutor",
+    "role": "Mathematics Tutor",
+    "organisation": "University of the Witwatersrand",
+    "period": "Feb 2020 – Nov 2021",
+    "location": "Johannesburg, South Africa",
+    "current": false,
+    "summary": "University-appointed Mathematics Tutor supporting undergraduate students in core quantitative modules. Managed structured tutoring sessions and delivered focused instruction to strengthen analytical reasoning and academic performance.",
+    "highlights": [],
+    "tags": ["Mathematics", "Quantitative Reasoning", "Mentoring"]
+  }
+]

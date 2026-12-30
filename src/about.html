@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- @include partials/head-common.html -->
+    <title>About | Amogelang Ramatlo</title>
+    <meta
+      name="description"
+      content="Background, work experience at Universal Paper, and analytical interests of Amogelang Ramatlo."
+    />
+    <link rel="stylesheet" href="/styles/pages/about.css" />
+    <script type="module" src="/scripts/main.js"></script>
+    <script type="module" src="/scripts/pages/about.js"></script>
+  </head>
+  <body>
+    <!-- @include partials/header.html -->
+
+    <main id="main-content" class="page-main">
+      <div class="container">
+        <header class="page-header">
+          <div class="page-header-copy">
+            <span class="eyebrow">Profile &amp; Experience</span>
+            <h1>About Me</h1>
+            <p class="lead">
+              Bridging mathematics, financial reasoning, and modern AI engineering to solve practical problems.
+            </p>
+          </div>
+        </header>
+
+        <section class="card about-hero" aria-label="Biography">
+          <div class="profile-frame">
+            <img
+              src="/images/profile/profile.webp"
+              alt="Portrait of Amogelang Ramatlo"
+              width="320"
+              height="400"
+            />
+          </div>
+
+          <div class="about-bio">
+            <div class="prose">
+              <p>
+                I am interested in understanding how data, quantitative methods, and financial reasoning can be used to solve practical problems. Much of my work focuses on applying statistical modelling, optimisation, and machine learning techniques to analyse complex datasets and extract meaningful insights. Through academic research and industry work, I have built predictive models, automated business intelligence reporting, and applied quantitative techniques to operational and financial decision-making.
+              </p>
+              <p>
+                What I enjoy most is breaking down complex problems, working through the data rigorously, and translating technical outputs into systems that genuinely inform decisions. I thrive in environments where analytical rigour, curiosity, and continuous learning are valued.
+              </p>
+            </div>
+
+            <ul class="facts-grid">
+              <li class="fact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2" />
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                </svg>
+                <div>
+                  <span class="fact-label">Email:</span>
+                  <a href="mailto:amogelang.ramatlo@gmail.com" class="fact-value">amogelang.ramatlo@gmail.com</a>
+                </div>
+              </li>
+              <li class="fact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <div>
+                  <span class="fact-label">Location:</span>
+                  <span class="fact-value">Gauteng, South Africa</span>
+                </div>
+              </li>
+              <li class="fact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <div>
+                  <span class="fact-label">Phone:</span>
+                  <span class="fact-value">Available upon request</span>
+                </div>
+              </li>
+              <li class="fact-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="18.5" cy="17.5" r="3.5" />
+                  <circle cx="5.5" cy="17.5" r="3.5" />
+                  <circle cx="15" cy="5" r="1" />
+                  <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
+                </svg>
+                <div>
+                  <span class="fact-label">Fun Fact:</span>
+                  <span class="fact-value">Introverted, until I'm pedalling</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="experience-heading">
+          <div class="section-heading">
+            <span class="eyebrow">Career Track</span>
+            <h2 id="experience-heading">Work Experience</h2>
+          </div>
+          <div id="experience-timeline" class="timeline"></div>
+        </section>
+
+        <section class="section-block" aria-labelledby="interests-heading">
+          <div class="section-heading">
+            <span class="eyebrow">Focus Areas</span>
+            <h2 id="interests-heading">Analytical &amp; Technical Interests</h2>
+          </div>
+          <div id="interests-grid" class="grid-4"></div>
+        </section>
+      </div>
+    </main>
+
+    <!-- @include partials/footer.html -->
+  </body>
+</html>

@@ -1,0 +1,147 @@
+/* Education page — Degrees, Certifications, Achievements & Affiliations */
+
+.edu-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  height: 100%;
+}
+
+/* Light neutral mat keeps university crests & org badges crisp in both themes */
+.logo-mat {
+  height: 5.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--brand-pure-white);
+  border: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-mat img {
+  max-height: 100%;
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+
+.edu-period {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  color: var(--color-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.edu-degree {
+  font-size: var(--text-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--leading-h4);
+}
+
+.edu-institution {
+  font-size: var(--text-supporting);
+  color: var(--color-text-muted);
+}
+
+.edu-coursework-label {
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+  color: var(--color-text-muted);
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.edu-coursework {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: var(--text-supporting);
+  color: var(--color-text-muted);
+}
+
+.edu-coursework li::marker {
+  color: var(--color-primary);
+}
+
+/* ── Certifications & Affiliations ──────────────────────────────────────── */
+.credential-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  height: 100%;
+}
+
+.credential-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.credential-note {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-label);
+  color: var(--color-text-muted);
+}
+
+.credential-note svg {
+  width: 0.9rem;
+  height: 0.9rem;
+  color: var(--color-secondary);
+  flex-shrink: 0;
+}
+
+.credential-actions {
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+/* ── Achievements List ──────────────────────────────────────────────────── */
+.achievements-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+
+.achievement-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  padding: 1.15rem 1.25rem;
+}
+
+.achievement-year {
+  flex-shrink: 0;
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-tint);
+  color: var(--color-primary);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: var(--font-weight-semibold);
+}
+
+.achievement-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.achievement-title {
+  font-size: var(--text-supporting);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text);
+}
+
+.achievement-note {
+  font-size: var(--text-label);
+  color: var(--color-text-muted);
+}

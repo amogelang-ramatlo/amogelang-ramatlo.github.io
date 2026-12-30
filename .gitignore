@@ -1,0 +1,29 @@
+# Dependencies & Build Output
+node_modules/
+dist/
+.vite/
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+Desktop.ini
+ehthumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & Temporary Files
+*.log
+npm-debug.log*
+*.bak
+*.orig
+*.tmp
+
+# Local Environment & Secrets
+.env
+.env.local
+.env.*.local

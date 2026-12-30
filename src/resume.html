@@ -44,20 +44,12 @@
             </div>
 
             <p class="cv-updated">
-              Last updated <time datetime="2026-07" class="tabular">July 2026</time>
+              Last updated <!-- @render cv-updated -->
             </p>
           </header>
 
           <section class="cv-sheet" aria-label="Curriculum Vitae preview">
-            <img
-              src="/images/profile/cv-preview.webp"
-              alt="Curriculum Vitae of Amogelang Ramatlo"
-              class="cv-preview-img"
-              width="1240"
-              height="1754"
-              fetchpriority="high"
-              decoding="async"
-            />
+            <!-- @render cv-preview -->
           </section>
         </div>
       </div>

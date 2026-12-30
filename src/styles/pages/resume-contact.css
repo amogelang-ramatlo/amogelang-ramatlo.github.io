@@ -44,7 +44,9 @@
   max-width: 54rem;
   margin-inline: auto;
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 .cv-preview-img {

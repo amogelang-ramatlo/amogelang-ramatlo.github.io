@@ -2,71 +2,22 @@ import { defineConfig } from 'vite';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getCvBuildState } from './build/cv-preview.js';
+import {
+  renderAboutExpertise,
+  renderAboutInterests,
+  renderAboutSkills,
+  renderCvPreview,
+  renderCvUpdated,
+  renderEducationAffiliations,
+  renderEducationCertifications,
+  renderEducationDegrees,
+  renderExperienceTimeline,
+} from './build/html-renderers.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const srcDir = path.resolve(__dirname, 'src');
-
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;');
-}
-
-/**
- * Build-time renderer for Experience timeline from src/data/experience.json.
- * Keeps JSON as the single source of truth while shipping complete HTML on frame 1
- * (zero client-side JS fetch/render delay and zero layout shift).
- */
-function renderExperienceTimeline() {
-  const dataPath = path.resolve(srcDir, 'data/experience.json');
-  const items = JSON.parse(fs.readFileSync(dataPath, 'utf-8'));
-
-  return items
-    .map((item) => {
-      const currentClass = item.current ? ' timeline-item--current' : '';
-      const statusBadge = item.current
-        ? '<span class="status-pill status-pill--live">Current</span>'
-        : '';
-
-      const summaryHtml = item.summary
-        ? `<p class="experience-summary prose">${escapeHtml(item.summary)}</p>`
-        : '';
-
-      const bulletsHtml = item.highlights?.length
-        ? `<ul class="experience-bullets prose">${item.highlights
-            .map((b) => `<li>${escapeHtml(b)}</li>`)
-            .join('')}</ul>`
-        : '';
-
-      const tagsHtml = item.tags?.length
-        ? `<div class="tag-list">${item.tags
-            .map((t) => `<span class="tag">${escapeHtml(t)}</span>`)
-            .join('')}</div>`
-        : '';
-
-      return `
-        <article class="timeline-item${currentClass}">
-          <div class="experience-card">
-            <div class="experience-header">
-              <div>
-                <h2 class="experience-role">${escapeHtml(item.role)}</h2>
-                <p class="experience-org">${escapeHtml(item.organisation)}</p>
-              </div>
-              <div class="experience-meta">
-                ${statusBadge}
-                <time class="experience-period tabular">${escapeHtml(item.period)}</time>
-              </div>
-            </div>
-            ${summaryHtml}
-            ${bulletsHtml}
-            ${tagsHtml}
-          </div>
-        </article>`;
-    })
-    .join('\n');
-}
+const cvPdfPath = path.resolve(__dirname, 'public/docs/CV.pdf');
 
 /**
  * Discovers all top-level HTML entry points inside src/ so adding a new page
@@ -85,47 +36,100 @@ function getHtmlEntries() {
 }
 
 /**
- * Lightweight zero-dependency HTML partial & static-data injector.
- * Replaces `<!-- @include partials/header.html -->` and `<!-- @render experience -->`
- * during dev and build, and triggers a full reload in dev when partials or data change.
+ * Build-time HTML partial, static-data, and CV preview pipeline.
+ * - Replaces `<!-- @include partials/... -->` and `<!-- @render ... -->`.
+ * - Generates WebP CV preview page(s) and Last Updated date directly from public/docs/CV.pdf
+ *   (served from memory in dev, emitted into dist/ on build — zero tracked preview duplicates).
  */
-function htmlPartialsPlugin() {
+function staticSitePlugin() {
   const includePattern = /<!--\s*@include\s+([^\s]+)\s*-->/g;
   const renderPattern = /<!--\s*@render\s+([a-z-]+)\s*-->/g;
-  const renderers = {
-    experience: renderExperienceTimeline,
-  };
 
   return {
-    name: 'html-partials',
-    transformIndexHtml: {
-      order: 'pre',
-      handler(html) {
-        let output = html;
-        while (includePattern.test(output)) {
-          includePattern.lastIndex = 0;
-          output = output.replace(includePattern, (_, relPath) => {
-            const fullPath = path.resolve(srcDir, relPath);
-            if (!fs.existsSync(fullPath)) {
-              throw new Error(`HTML partial not found: ${fullPath}`);
-            }
-            return fs.readFileSync(fullPath, 'utf-8');
-          });
-        }
-        output = output.replace(renderPattern, (_, key) => {
-          const renderer = renderers[key];
-          if (!renderer) {
-            throw new Error(`Unknown HTML build renderer: ${key}`);
+    name: 'portfolio-static-site',
+
+    async transformIndexHtml(html) {
+      let output = html;
+      while (includePattern.test(output)) {
+        includePattern.lastIndex = 0;
+        output = output.replace(includePattern, (_, relPath) => {
+          const fullPath = path.resolve(srcDir, relPath);
+          if (!fs.existsSync(fullPath)) {
+            throw new Error(`HTML partial not found: ${fullPath}`);
           }
-          return renderer();
+          return fs.readFileSync(fullPath, 'utf-8');
         });
-        return output;
-      },
+      }
+
+      if (!renderPattern.test(output)) return output;
+      renderPattern.lastIndex = 0;
+
+      const needsCv = /<!--\s*@render\s+cv-(?:updated|preview)\s*-->/.test(output);
+      const cvState = needsCv ? await getCvBuildState(__dirname) : null;
+
+      const renderers = {
+        experience: () => renderExperienceTimeline(srcDir),
+        'about-expertise': () => renderAboutExpertise(srcDir),
+        'about-skills': () => renderAboutSkills(srcDir),
+        'about-interests': () => renderAboutInterests(srcDir),
+        'education-degrees': () => renderEducationDegrees(srcDir),
+        'education-certifications': () => renderEducationCertifications(srcDir),
+        'education-affiliations': () => renderEducationAffiliations(srcDir),
+        'cv-updated': () => renderCvUpdated(cvState),
+        'cv-preview': () => renderCvPreview(cvState),
+      };
+
+      return output.replace(renderPattern, (_, key) => {
+        const renderer = renderers[key];
+        if (!renderer) {
+          throw new Error(`Unknown HTML build renderer: ${key}`);
+        }
+        return renderer();
+      });
     },
+
+    configureServer(server) {
+      server.watcher.add(cvPdfPath);
+
+      server.middlewares.use(async (req, res, next) => {
+        const urlPath = (req.url || '').split('?')[0];
+        if (!urlPath.startsWith('/images/generated/cv-page-')) {
+          return next();
+        }
+        try {
+          const cvState = await getCvBuildState(__dirname);
+          const page = cvState.pages.find((p) => p.url === urlPath);
+          if (!page) return next();
+          res.statusCode = 200;
+          res.setHeader('Content-Type', 'image/webp');
+          res.setHeader('Cache-Control', 'no-cache');
+          res.end(page.buffer);
+        } catch (err) {
+          next(err);
+        }
+      });
+    },
+
+    async generateBundle() {
+      const cvState = await getCvBuildState(__dirname);
+      for (const page of cvState.pages) {
+        this.emitFile({
+          type: 'asset',
+          fileName: page.fileName,
+          source: page.buffer,
+        });
+      }
+    },
+
     handleHotUpdate({ file, server }) {
+      const normalized = path.resolve(file);
       const partialsDir = path.resolve(srcDir, 'partials');
       const dataDir = path.resolve(srcDir, 'data');
-      if (file.startsWith(partialsDir) || file.startsWith(dataDir)) {
+      if (
+        normalized.startsWith(partialsDir) ||
+        normalized.startsWith(dataDir) ||
+        normalized === cvPdfPath
+      ) {
         server.ws.send({ type: 'full-reload' });
         return [];
       }
@@ -133,11 +137,21 @@ function htmlPartialsPlugin() {
   };
 }
 
+// Ensure transformIndexHtml runs before Vite's built-in HTML asset bundling
+function withPreOrder(plugin) {
+  const original = plugin.transformIndexHtml;
+  plugin.transformIndexHtml = {
+    order: 'pre',
+    handler: original,
+  };
+  return plugin;
+}
+
 export default defineConfig({
   root: 'src',
   publicDir: '../public',
   base: '/',
-  plugins: [htmlPartialsPlugin()],
+  plugins: [withPreOrder(staticSitePlugin())],
   build: {
     outDir: '../dist',
     emptyOutDir: true,

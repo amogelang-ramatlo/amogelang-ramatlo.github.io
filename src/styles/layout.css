@@ -190,17 +190,31 @@
 
 /* ── Main Content Shell ─────────────────────────────────────────────────── */
 .page-main {
+  position: relative;
+  z-index: 1;
   flex: 1 0 auto;
   padding-block: clamp(2rem, 4vw, 3.25rem) clamp(2.75rem, 5vw, 4.25rem);
 }
 
-/* Unified elevated surface panel (modernized equivalent of original .glass-box) */
+/* Unified frosted surface sheet (preserves cohesive constellation depth + WCAG AA contrast) */
 .page-sheet {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--color-border) 92%, transparent);
   border-radius: clamp(1.15rem, 2.5vw, 1.5rem);
   padding: clamp(1.75rem, 4vw, 3.25rem);
   box-shadow: var(--shadow-subtle);
+}
+
+:root[data-theme="dark"] .page-sheet {
+  background-color: color-mix(in srgb, var(--color-surface) 84%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .page-sheet {
+    background-color: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  }
 }
 
 .sheet-section + .sheet-section {
@@ -265,9 +279,13 @@
 
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 .site-footer {
+  position: relative;
+  z-index: 1;
   margin-top: auto;
   border-top: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  background-color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding-block: 1.5rem;
 }
 

@@ -49,7 +49,7 @@
   padding: 1.65rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
 }
 
 .contact-form-panel .form-control {
@@ -81,7 +81,7 @@
   padding: 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   display: flex;
   flex-direction: column;
   gap: 1.25rem;

@@ -35,7 +35,7 @@ body {
   position: relative;
 }
 
-/* Subtle architectural coordinate grid + soft tonal wash (zero canvas loop) */
+/* Subtle tonal wash behind shared geometric constellation canvas */
 body::before {
   content: "";
   position: fixed;
@@ -52,13 +52,18 @@ body::before {
       ellipse 45% 40% at 92% 90%,
       color-mix(in srgb, var(--color-secondary) 5%, transparent) 0%,
       transparent 65%
-    ),
-    radial-gradient(
-      1px 1px at 0 0,
-      color-mix(in srgb, var(--color-text) 9%, transparent) 1px,
-      transparent 0
     );
-  background-size: 100% 100%, 100% 100%, 32px 32px;
+  background-size: 100% 100%, 100% 100%;
+}
+
+/* Shared lightweight HiDPI geometric constellation canvas across all pages */
+#bg-network {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
 }
 
 img,

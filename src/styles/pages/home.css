@@ -15,7 +15,7 @@ body.page-home {
   overflow-x: hidden;
 }
 
-/* Soften base dot grid on home so the geometric constellation shines cleanly */
+/* Subtle tonal wash centered behind the home hero */
 body.page-home::before {
   background-image:
     radial-gradient(
@@ -29,16 +29,6 @@ body.page-home::before {
       transparent 65%
     );
   background-size: 100% 100%, 100% 100%;
-}
-
-/* Lightweight HiDPI geometric constellation canvas */
-#home-network {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  pointer-events: none;
 }
 
 /* Floating top-right utility controls (theme toggle + mobile drawer toggle) */

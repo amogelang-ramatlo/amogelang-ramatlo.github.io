@@ -45,7 +45,7 @@
   gap: 0.9rem;
   padding: 0.85rem;
   text-align: left;
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   border: 1px solid var(--color-border);
   border-left: 3px solid transparent;
   border-radius: var(--radius-md);
@@ -94,7 +94,7 @@
   padding: 1.5rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   display: flex;
   flex-direction: column;
   gap: 1.15rem;
@@ -151,7 +151,7 @@
 
 /* ── Grid View ──────────────────────────────────────────────────────────── */
 .project-grid-card {
-  background-color: var(--color-bg);
+  background-color: color-mix(in srgb, var(--color-bg) 78%, transparent);
   display: flex;
   flex-direction: column;
   padding: 0;

@@ -4,6 +4,7 @@
  */
 
 import { icon } from './icons.js';
+import { ConstellationBackground } from './network.js';
 
 const ThemeManager = {
   mediaQuery: window.matchMedia('(prefers-color-scheme: dark)'),
@@ -118,4 +119,5 @@ const NavManager = {
 document.addEventListener('DOMContentLoaded', () => {
   ThemeManager.init();
   NavManager.init();
+  ConstellationBackground.init();
 });

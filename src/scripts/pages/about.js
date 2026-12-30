@@ -34,18 +34,18 @@ const DOMAIN_EXPERTISE = [
 ];
 
 const INTERESTS = [
-  { title: 'Artificial Intelligence', icon: 'brain', tone: 'primary' },
-  { title: 'Machine & Deep Learning', icon: 'code', tone: 'secondary' },
-  { title: 'Database Management', icon: 'database', tone: 'primary' },
-  { title: 'Web Development', icon: 'globe', tone: 'secondary' },
-  { title: 'Data Analysis', icon: 'line-chart', tone: 'warm' },
-  { title: 'Report Writing', icon: 'file-text', tone: 'primary' },
-  { title: 'Financial Modelling', icon: 'calculator', tone: 'secondary' },
-  { title: 'Data Visualisation', icon: 'bar-chart', tone: 'highlight' },
-  { title: 'Investment & Financial Analysis', icon: 'trending-up', tone: 'primary' },
-  { title: 'Optimisation Methods', icon: 'sliders', tone: 'warm' },
-  { title: 'Cloud Computing', icon: 'cloud', tone: 'secondary' },
-  { title: 'Statistical Modelling', icon: 'sigma', tone: 'highlight' },
+  { title: 'Artificial Intelligence', icon: 'brain', slug: 'ai' },
+  { title: 'Machine & Deep Learning', icon: 'code', slug: 'ml' },
+  { title: 'Database Management', icon: 'database', slug: 'db' },
+  { title: 'Web Development', icon: 'globe', slug: 'web' },
+  { title: 'Data Analysis', icon: 'line-chart', slug: 'analysis' },
+  { title: 'Report Writing', icon: 'file-text', slug: 'writing' },
+  { title: 'Financial Modelling', icon: 'calculator', slug: 'finance' },
+  { title: 'Data Visualisation', icon: 'bar-chart', slug: 'viz' },
+  { title: 'Investment & Financial Analysis', icon: 'trending-up', slug: 'invest' },
+  { title: 'Optimisation Methods', icon: 'sliders', slug: 'opt' },
+  { title: 'Cloud Computing', icon: 'cloud', slug: 'cloud' },
+  { title: 'Statistical Modelling', icon: 'sigma', slug: 'stats' },
 ];
 
 function renderDomainExpertise() {
@@ -99,7 +99,7 @@ function renderInterests() {
 
   container.innerHTML = INTERESTS.map(
     (item) => `
-      <div class="interest-card interest-card--${item.tone}">
+      <div class="interest-card interest-card--${item.slug}">
         <span class="interest-icon">${icon(item.icon)}</span>
         <h3 class="interest-title">${item.title}</h3>
       </div>`

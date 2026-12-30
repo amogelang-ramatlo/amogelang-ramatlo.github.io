@@ -81,19 +81,17 @@
   overflow-wrap: anywhere;
 }
 
-/* ── 2. Expertise & Skills ──────────────────────────────────────────────── */
+/* ── 2. Expertise & Skills (Integrated Open Layout — No Heavy Card Boxes) ─ */
 .domain-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 1.5rem 2rem;
+  padding-bottom: 1.75rem;
   margin-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .domain-group {
-  padding: 1.15rem 1.25rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -114,7 +112,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
   font-size: var(--text-supporting);
   color: var(--color-text-muted);
 }
@@ -122,7 +120,7 @@
 .domain-items li {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
+  gap: 0.55rem;
 }
 
 .domain-items li::before {
@@ -138,31 +136,32 @@
 .skills-categories {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 2rem;
 }
 
 .skill-group {
-  padding: 1.25rem 1.35rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-bg);
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.25rem;
+}
+
+.skill-group + .skill-group {
+  padding-top: 1.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--color-border) 70%, transparent);
 }
 
 .skill-group-header {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem;
 }
 
 .skill-group-title {
   font-family: var(--font-heading);
-  font-size: var(--text-body);
+  font-size: var(--text-h4);
   font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .skill-group-count {
@@ -171,10 +170,14 @@
   color: var(--color-text-muted);
 }
 
+/* Open airy icon row inspired by original main (borderless, floats on sheet) */
 .skill-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(7.25rem, 1fr));
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1.75rem clamp(1.75rem, 4vw, 3.25rem);
+  padding-block: 0.35rem;
 }
 
 .skill-tile {
@@ -183,45 +186,61 @@
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
-  padding: 0.85rem 0.6rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
+  width: 5.5rem;
+  padding: 0.35rem 0.25rem;
+  border: 0;
+  background: transparent;
   text-align: center;
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.skill-tile:hover {
-  border-color: color-mix(in srgb, var(--color-primary) 50%, var(--color-border));
-  box-shadow: var(--shadow-subtle);
+  transition: transform 0.25s ease;
 }
 
 .skill-icon-wrap {
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0.35rem;
-  border-radius: var(--radius-sm);
-  background-color: var(--brand-pure-white);
-  border: 1px solid var(--color-border);
+  width: 3.1rem;
+  height: 3.1rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  border-radius: var(--radius-sm);
+  transition: transform 0.25s ease, filter 0.25s ease;
 }
 
 .skill-icon-wrap img {
-  width: 100%;
-  height: 100%;
+  width: 2.75rem;
+  height: 2.75rem;
   object-fit: contain;
+  filter: saturate(0.88);
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+/* Subtle light halo only in dark mode so dark-ink SVGs stay legible without boxy cards */
+:root[data-theme="dark"] .skill-icon-wrap img {
+  filter: saturate(0.95) drop-shadow(0 0 6px color-mix(in srgb, var(--brand-pure-white) 22%, transparent));
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .skill-icon-wrap img {
+    filter: saturate(0.95) drop-shadow(0 0 6px color-mix(in srgb, var(--brand-pure-white) 22%, transparent));
+  }
+}
+
+.skill-tile:hover .skill-icon-wrap img {
+  filter: saturate(1.1) drop-shadow(0 6px 12px color-mix(in srgb, var(--color-primary) 26%, transparent));
 }
 
 .skill-name {
-  font-size: var(--text-label);
-  font-weight: var(--font-weight-semibold);
-  color: var(--color-text);
+  font-size: var(--text-supporting);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  transition: color 0.22s ease;
 }
 
-/* ── 3. Interests Grid (Muted at rest → Brand Color on hover) ───────────── */
+.skill-tile:hover .skill-name {
+  color: var(--color-primary);
+}
+
+/* ── 3. Interests Grid (Vibrant Colourful Hover Restored from main) ─────── */
 .interest-card {
+  --interest-accent: var(--color-primary);
   display: flex;
   align-items: center;
   gap: 0.9rem;
@@ -231,60 +250,61 @@
   background-color: var(--color-bg);
   height: 100%;
   transition:
-    border-color 0.22s ease,
-    background-color 0.22s ease,
-    box-shadow 0.22s ease,
-    transform 0.22s ease;
+    border-color 0.26s ease,
+    background-color 0.26s ease,
+    box-shadow 0.26s ease,
+    transform 0.26s cubic-bezier(0.23, 1, 0.32, 1);
 }
+
+/* Vibrant signature accents per interest (matching original main energy) */
+.interest-card--ai       { --interest-accent: oklch(0.60 0.24 358); }
+.interest-card--ml       { --interest-accent: oklch(0.66 0.19 245); }
+.interest-card--db       { --interest-accent: oklch(0.67 0.15 196); }
+.interest-card--web      { --interest-accent: oklch(0.60 0.19 306); }
+.interest-card--analysis { --interest-accent: oklch(0.74 0.17 78);  }
+.interest-card--writing  { --interest-accent: oklch(0.58 0.21 264); }
+.interest-card--finance  { --interest-accent: oklch(0.57 0.17 148); }
+.interest-card--viz      { --interest-accent: oklch(0.59 0.23 25);  }
+.interest-card--invest   { --interest-accent: oklch(0.62 0.18 145); }
+.interest-card--opt      { --interest-accent: oklch(0.68 0.19 42);  }
+.interest-card--cloud    { --interest-accent: oklch(0.61 0.24 338); }
+.interest-card--stats    { --interest-accent: oklch(0.72 0.17 84);  }
 
 .interest-card:hover {
   background-color: var(--color-surface);
-  border-color: var(--color-primary);
-  box-shadow: var(--shadow-subtle);
+  border-color: var(--interest-accent);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--interest-accent) 42%, transparent);
 }
 
 .interest-icon {
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.6rem;
+  height: 2.6rem;
   border-radius: var(--radius-sm);
-  background-color: color-mix(in srgb, var(--color-text-muted) 10%, transparent);
+  background-color: color-mix(in srgb, var(--color-text-muted) 9%, transparent);
   color: var(--color-text-muted);
-  opacity: 0.65;
+  opacity: 0.58;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: color 0.22s ease, background-color 0.22s ease, opacity 0.22s ease;
+  transition:
+    color 0.26s ease,
+    background-color 0.26s ease,
+    opacity 0.26s ease,
+    filter 0.26s ease,
+    transform 0.26s ease;
 }
 
 .interest-icon svg {
-  width: 1.35rem;
-  height: 1.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
-/* Hover illumination using strictly Modern Analytical brand tokens */
 .interest-card:hover .interest-icon {
   opacity: 1;
-}
-
-.interest-card--primary:hover .interest-icon {
-  background-color: var(--color-tint);
-  color: var(--color-primary);
-}
-
-.interest-card--secondary:hover .interest-icon {
-  background-color: color-mix(in srgb, var(--color-secondary) 14%, var(--color-surface));
-  color: var(--color-secondary);
-}
-
-.interest-card--warm:hover .interest-icon {
-  background-color: color-mix(in srgb, var(--color-accent-warm) 14%, var(--color-surface));
-  color: var(--color-accent-warm);
-}
-
-.interest-card--highlight:hover .interest-icon {
-  background-color: color-mix(in srgb, var(--color-accent-highlight) 18%, var(--color-surface));
-  color: var(--color-accent-highlight);
+  color: var(--interest-accent);
+  background-color: color-mix(in srgb, var(--interest-accent) 16%, var(--color-surface));
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--interest-accent) 36%, transparent));
 }
 
 .interest-title {
@@ -296,9 +316,16 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .skill-tile:hover,
+  .skill-tile:hover {
+    transform: translateY(-4px);
+  }
+
   .interest-card:hover {
-    transform: translateY(-3px);
+    transform: translateY(-4px);
+  }
+
+  .interest-card:hover .interest-icon {
+    transform: scale(1.06);
   }
 }
 

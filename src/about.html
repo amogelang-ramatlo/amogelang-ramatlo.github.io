@@ -9,7 +9,6 @@
     />
     <link rel="stylesheet" href="/styles/pages/about.css" />
     <script type="module" src="/scripts/main.js"></script>
-    <script type="module" src="/scripts/pages/about.js"></script>
   </head>
   <body>
     <!-- @include partials/header.html -->
@@ -87,8 +86,12 @@
               </div>
             </div>
 
-            <div id="domain-expertise" class="domain-strip"></div>
-            <div id="skills-categories" class="skills-categories"></div>
+            <div id="domain-expertise" class="domain-strip">
+              <!-- @render about-expertise -->
+            </div>
+            <div id="skills-categories" class="skills-categories">
+              <!-- @render about-skills -->
+            </div>
           </section>
 
           <!-- 3. INTERESTS -->
@@ -100,7 +103,9 @@
               </div>
             </div>
 
-            <div id="interests-grid" class="grid-4"></div>
+            <div id="interests-grid" class="grid-4">
+              <!-- @render about-interests -->
+            </div>
           </section>
         </div>
       </div>

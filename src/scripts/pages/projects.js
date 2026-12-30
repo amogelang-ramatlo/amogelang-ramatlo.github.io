@@ -4,7 +4,24 @@
  */
 
 import projects from '../../data/projects.json';
-import { icon } from '../icons.js';
+import {
+  PATH_CHECK,
+  PATH_EXTERNAL_LINK,
+  PATH_FILE_TEXT,
+  PATH_GITHUB,
+  svgIcon,
+} from '../icons.js';
+
+const PROJECT_ICONS = {
+  check: PATH_CHECK,
+  'external-link': PATH_EXTERNAL_LINK,
+  'file-text': PATH_FILE_TEXT,
+  github: PATH_GITHUB,
+};
+
+function projectIcon(name) {
+  return svgIcon(PROJECT_ICONS[name] || '');
+}
 
 function statusPillHtml(status) {
   const variant = status === 'Live' ? 'status-pill--live' : 'status-pill--completed';
@@ -16,7 +33,7 @@ function demoActionHtml(project, compact = false) {
     const label = compact ? 'Live' : project.demoLabel || 'Live';
     return `
       <span class="btn btn-subtle" aria-disabled="true" title="You are currently viewing this site">
-        ${icon('check')}
+        ${projectIcon('check')}
         <span>${label}</span>
       </span>`;
   }
@@ -34,7 +51,7 @@ function demoActionHtml(project, compact = false) {
       rel="noopener noreferrer"
       class="btn btn-primary"
     >
-      ${icon(project.demoIcon || 'external-link')}
+      ${projectIcon(project.demoIcon || 'external-link')}
       <span>${label}</span>
     </a>`;
 }
@@ -151,7 +168,7 @@ const ProjectsPage = {
           rel="noopener noreferrer"
           class="btn btn-secondary"
         >
-          ${icon('github')}
+          ${projectIcon('github')}
           <span>GitHub</span>
         </a>
       </div>`;
@@ -198,7 +215,7 @@ const ProjectsPage = {
                 rel="noopener noreferrer"
                 class="btn btn-secondary"
               >
-                ${icon('github')}
+                ${projectIcon('github')}
                 <span>GitHub</span>
               </a>
               <button

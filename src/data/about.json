@@ -1,0 +1,42 @@
+{
+  "expertise": [
+    {
+      "category": "Finance",
+      "items": [
+        "Business Accounting & Economics",
+        "Corporate Finance",
+        "Investment & Portfolio Management"
+      ]
+    },
+    {
+      "category": "Risk & Actuarial",
+      "items": [
+        "Actuarial Risk Modelling",
+        "Credit Risk Analysis",
+        "Stress Testing & Scenario Analysis"
+      ]
+    },
+    {
+      "category": "Analytics & AI",
+      "items": [
+        "Statistical & Stochastic Modelling",
+        "Optimisation Techniques",
+        "GenAI & LLM Integration"
+      ]
+    }
+  ],
+  "interests": [
+    { "title": "Artificial Intelligence", "icon": "brain", "slug": "ai" },
+    { "title": "Machine & Deep Learning", "icon": "code", "slug": "ml" },
+    { "title": "Database Management", "icon": "database", "slug": "db" },
+    { "title": "Web Development", "icon": "globe", "slug": "web" },
+    { "title": "Data Analysis", "icon": "line-chart", "slug": "analysis" },
+    { "title": "Report Writing", "icon": "file-text", "slug": "writing" },
+    { "title": "Financial Modelling", "icon": "calculator", "slug": "finance" },
+    { "title": "Data Visualisation", "icon": "bar-chart", "slug": "viz" },
+    { "title": "Investment & Financial Analysis", "icon": "trending-up", "slug": "invest" },
+    { "title": "Optimisation Methods", "icon": "sliders", "slug": "opt" },
+    { "title": "Cloud Computing", "icon": "cloud", "slug": "cloud" },
+    { "title": "Statistical Modelling", "icon": "sigma", "slug": "stats" }
+  ]
+}

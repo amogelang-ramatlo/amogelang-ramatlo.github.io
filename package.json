@@ -1,0 +1,15 @@
+{
+  "name": "amogelang-ramatlo-portfolio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Personal portfolio website for Amogelang Ramatlo — Data Science, Quantitative Finance, and AI/ML Engineering.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^6.2.0"
+  }
+}

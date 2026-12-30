@@ -11,14 +11,21 @@ function statusPillHtml(status) {
   return `<span class="status-pill ${variant}">${status}</span>`;
 }
 
-function demoActionHtml(project) {
+function demoActionHtml(project, compact = false) {
   if (project.isCurrentSite) {
+    const label = compact ? 'Live' : project.demoLabel || 'Live';
     return `
       <span class="btn btn-subtle" aria-disabled="true" title="You are currently viewing this site">
         ${icon('check')}
-        <span>${project.demoLabel || 'Live'}</span>
+        <span>${label}</span>
       </span>`;
   }
+
+  const label = compact
+    ? project.demoIcon === 'file-text'
+      ? 'Report'
+      : 'Live'
+    : project.demoLabel || 'Live Demo';
 
   return `
     <a
@@ -28,7 +35,7 @@ function demoActionHtml(project) {
       class="btn btn-primary"
     >
       ${icon(project.demoIcon || 'external-link')}
-      <span>${project.demoLabel || 'Live Demo'}</span>
+      <span>${label}</span>
     </a>`;
 }
 
@@ -161,39 +168,37 @@ const ProjectsPage = {
               loading="lazy"
             />
           </div>
-          <div class="project-grid-body">
-            <div class="detail-header">
-              <span class="eyebrow">${p.type}</span>
-              ${statusPillHtml(p.status)}
+          <div class="project-grid-meta">
+            <span class="eyebrow">${p.type}</span>
+            ${statusPillHtml(p.status)}
+          </div>
+          <h3 class="project-grid-title">${p.shortTitle}</h3>
+          <p class="project-grid-desc">${p.desc}</p>
+          <div class="project-grid-footer">
+            <div class="tag-list">
+              ${p.stack
+                .slice(0, 3)
+                .map((s) => `<span class="tag">${s}</span>`)
+                .join('')}
             </div>
-            <h3 class="project-grid-title">${p.shortTitle}</h3>
-            <p class="project-grid-desc">${p.desc}</p>
-            <div class="project-grid-footer">
-              <div class="tag-list">
-                ${p.stack
-                  .slice(0, 4)
-                  .map((s) => `<span class="tag">${s}</span>`)
-                  .join('')}
-              </div>
-              <div class="project-actions">
-                ${demoActionHtml(p)}
-                <a
-                  href="${p.githubLink}"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="btn btn-secondary"
-                >
-                  ${icon('github')}
-                  <span>GitHub</span>
-                </a>
-                <button
-                  type="button"
-                  class="btn btn-subtle"
-                  data-inspect-index="${idx}"
-                >
-                  <span>Details</span>
-                </button>
-              </div>
+            <div class="project-actions project-actions--grid">
+              ${demoActionHtml(p, true)}
+              <a
+                href="${p.githubLink}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-secondary"
+              >
+                ${icon('github')}
+                <span>GitHub</span>
+              </a>
+              <button
+                type="button"
+                class="btn btn-subtle"
+                data-inspect-index="${idx}"
+              >
+                <span>Details</span>
+              </button>
             </div>
           </div>
         </article>`

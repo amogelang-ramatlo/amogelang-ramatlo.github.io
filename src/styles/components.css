@@ -221,6 +221,18 @@
   background-color: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface));
 }
 
+.icon-btn--warm {
+  border-color: color-mix(in srgb, var(--color-accent-warm) 55%, var(--color-border));
+  background-color: color-mix(in srgb, var(--color-accent-warm) 12%, var(--color-surface));
+  color: var(--color-accent-warm);
+}
+
+.icon-btn--warm:hover {
+  border-color: var(--color-accent-warm);
+  background-color: var(--color-accent-warm);
+  color: var(--brand-pure-white);
+}
+
 /* Segmented Toggle Group (Projects Detail / Grid switcher) */
 .segmented-toggle {
   display: inline-flex;

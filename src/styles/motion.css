@@ -13,13 +13,23 @@
   }
 }
 
-/* Morph shared logo & navigation smoothly between centered Home and top subpage header */
+/* Morph shared logo & tight-fitting nav-list smoothly between centered Home and subpages */
 .brand-mark {
   view-transition-name: site-logo;
 }
 
-.site-nav {
+.nav-list {
   view-transition-name: main-nav;
+}
+
+@media (max-width: 820px) {
+  .nav-list {
+    view-transition-name: none;
+  }
+}
+
+#theme-toggle {
+  view-transition-name: theme-toggle;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -30,9 +40,19 @@
   }
 
   ::view-transition-group(site-logo),
-  ::view-transition-group(main-nav) {
-    animation-duration: 0.34s;
+  ::view-transition-group(main-nav),
+  ::view-transition-group(theme-toggle) {
+    animation-duration: 0.42s;
     animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Keep nav list crisp while physically gliding vertically (no aspect-ratio stretch) */
+  ::view-transition-old(main-nav),
+  ::view-transition-new(main-nav) {
+    height: 100%;
+    width: auto;
+    object-fit: contain;
+    animation-duration: 0.28s;
   }
 
   /* Subtle hover lift (compositor-only) */

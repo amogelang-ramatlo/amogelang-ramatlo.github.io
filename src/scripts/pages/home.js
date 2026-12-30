@@ -4,10 +4,10 @@
  */
 
 const ROLES = [
-  'AI & Data Associate',
   'Data Scientist',
   'Quantitative Analyst',
   'AI/ML Engineer',
+  'Data Analyst',
 ];
 
 function initTypewriter() {

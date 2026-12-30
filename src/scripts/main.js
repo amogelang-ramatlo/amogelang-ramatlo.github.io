@@ -18,7 +18,6 @@ const ThemeManager = {
     const btn = document.getElementById('theme-toggle');
     if (!btn) return;
     const isDark = this.getEffectiveTheme() === 'dark';
-    btn.innerHTML = icon(isDark ? 'sun' : 'moon');
     const nextLabel = isDark ? 'Switch to light mode' : 'Switch to dark mode';
     btn.setAttribute('aria-label', nextLabel);
     btn.setAttribute('title', nextLabel);

@@ -17,13 +17,11 @@
 }
 
 :root[data-theme="dark"] {
-  --inner-card-bg: var(--color-bg);
   --mobile-nav-bg: color-mix(in srgb, var(--color-bg) 72%, transparent);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --inner-card-bg: var(--color-bg);
     --mobile-nav-bg: color-mix(in srgb, var(--color-bg) 72%, transparent);
   }
 }
@@ -259,42 +257,7 @@
   border-top: 1px solid var(--color-border);
 }
 
-.page-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1.25rem;
-  margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.page-header-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  max-width: var(--prose-max-width);
-}
-
-.section-block {
-  margin-top: clamp(2.5rem, 5vw, 3.75rem);
-}
-
-.section-heading {
-  display: flex;
-  flex-direction: column;
-  gap: 0.35rem;
-  margin-bottom: 1.5rem;
-}
-
 /* ── Responsive Grid Primitives ─────────────────────────────────────────── */
-.grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-}
-
 .grid-3 {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -304,12 +267,6 @@
 .grid-4 {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.grid-auto {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
   gap: 1.25rem;
 }
 
@@ -460,7 +417,6 @@ dialog.mobile-nav-dialog::backdrop {
     width: calc(100% - 2rem);
   }
 
-  .grid-2,
   .grid-3,
   .grid-4 {
     grid-template-columns: 1fr;
